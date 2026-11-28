@@ -88,11 +88,6 @@ cmd = "$HOME/.sh/fsel-popup --title dev.zoid.launcher.emoji $HOME/.sh/fsel-emoji
 unbind_proc = true
 
 [[modules]]
-description = "notification actions"
-prefix = "not"
-cmd = "$HOME/.sh/mako-menu"
-
-[[modules]]
 description = "power actions"
 prefix = "pwr"
 cmd = '$HOME/.sh/fsel-power "{}"'
