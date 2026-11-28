@@ -50,6 +50,6 @@ tmp_file=$(mktemp "$state_dir/recent.XXXXXX")
 } | awk -F'\t' '!seen[$1]++ && ++count <= 100' >"$tmp_file"
 mv "$tmp_file" "$recent_file"
 
-printf '%s' "$emoji" | wl-copy
-printf '%s' "$emoji" | wl-copy --primary
-setsid -f sh -c 'sleep 0.2; exec wtype -M shift -k Insert -m shift' </dev/null >/dev/null 2>&1
+printf '%s' "$emoji" | wl-copy --sensitive
+printf '%s' "$emoji" | wl-copy --primary --sensitive
+setsid -f sh -c 'sleep 0.2; wtype -M shift -k Insert -m shift; sleep 0.15; wl-copy --clear; wl-copy --primary --clear' </dev/null >/dev/null 2>&1
