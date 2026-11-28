@@ -25,36 +25,6 @@ window-rule {
     open-floating true
 }
 
-// Float the launcher popup window with Ghostty's transparent blur effect.
-window-rule {
-    match app-id=r#"^dev\.zoid\.launcher(\.|$)"#
-    open-floating true
-    default-column-width { fixed 500; }
-    default-window-height { fixed 570; }
-    draw-border-with-background false
-
-    background-effect {
-        xray false
-        blur true
-        noise 0.05
-        saturation 3
-    }
-}
-
-// Give the emoji picker more room for its preview panel.
-window-rule {
-    match app-id=r#"^dev\.zoid\.launcher\.emoji$"#
-    default-column-width { fixed 760; }
-    default-window-height { fixed 520; }
-}
-
-// Give the window switcher room for long window titles.
-window-rule {
-    match app-id=r#"^dev\.zoid\.launcher\.windows$"#
-    default-column-width { fixed 1100; }
-    default-window-height { fixed 520; }
-}
-
 // Float the Pi assistant window.
 window-rule {
     match app-id=r#"^dev\.zoid\.pi-assistant$"#
@@ -85,6 +55,28 @@ window-rule {
         noise 0.05
         saturation 3
     }
+}
+
+// Float the launcher popup window. Keep this after the Ghostty rule so its size overrides default-column-width.
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"# title=r#"^dev\.zoid\.launcher(\.|$)"#
+    open-floating true
+    default-column-width { fixed 500; }
+    default-window-height { fixed 570; }
+}
+
+// Give the emoji picker more room for its preview panel.
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"# title=r#"^dev\.zoid\.launcher\.emoji$"#
+    default-column-width { fixed 760; }
+    default-window-height { fixed 520; }
+}
+
+// Give the window switcher room for long window titles.
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"# title=r#"^dev\.zoid\.launcher\.windows$"#
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 520; }
 }
 
 // Example: enable rounded corners for all windows.

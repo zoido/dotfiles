@@ -1,4 +1,4 @@
-terminal_launcher = "ghostty -e"
+terminal_launcher = "ghostty +new-window -e"
 selection_marker = "▌"
 show_input_count = false
 show_panel_titles = false

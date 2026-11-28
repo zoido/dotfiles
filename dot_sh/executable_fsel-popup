@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # Toggles a floating Ghostty popup window for launcher commands.
-# Usage: fsel-popup [--class <app_id>] <command> [args...]
+# Usage: fsel-popup [--title <title>] <command> [args...]
 
 set -euo pipefail
 
-app_id="dev.zoid.launcher"
-if [[ ${1:-} == --class ]]; then
-    app_id=$2
+title="dev.zoid.launcher"
+if [[ ${1:-} == --title ]]; then
+    title=$2
     shift 2
 fi
 
 existing_id=$(
-    niri msg -j windows | jq -r --arg app_id "$app_id" '.[] | select(.app_id == $app_id) | .id' | head -n 1
+    niri msg -j windows | jq -r --arg title "$title" '.[] | select(.app_id == "com.mitchellh.ghostty" and .title == $title) | .id' | head -n 1
 ) || true
 
 if [[ -n $existing_id ]]; then
@@ -19,4 +19,4 @@ if [[ -n $existing_id ]]; then
     exit 0
 fi
 
-exec ghostty --class="$app_id" -e "$@"
+exec ghostty +new-window --title="$title" -e "$@"

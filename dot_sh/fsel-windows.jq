@@ -13,7 +13,7 @@ def pad($width): . + (" " * ($width - length));
 
 app_names as $names
 | ($workspaces | map({key: (.id | tostring), value: .}) | from_entries) as $ws
-| map(select((.app_id // "") | test("^dev\\.zoid\\.launcher(\\.|$)") | not))
+| map(select(((.app_id // "") == "com.mitchellh.ghostty" and ((.title // "") | test("^dev\\.zoid\\.launcher(\\.|$)"))) | not))
 | map(
     (.app_id // "") as $app_id
     | $ws[.workspace_id | tostring] as $w
