@@ -1,8 +1,8 @@
 [general]
 height = 0
-empty_module = "apps"
+empty_module = "app"
 alternative_module = "kk"
-default_module = "search"
+default_module = "app"
 cheatsheet_entry = "?"
 external_editor = "hx"
 
@@ -10,15 +10,6 @@ external_editor = "hx"
 [interface]
 suggestion_mode = "list"
 suggestion_position = "bottom"
-header_color = "#b7bdf8"           # Lavender
-prompt_sign_color = "#c6a0f6"      # Mauve
-placeholder_color = "#6e738d"      # Overlay0
-prefix_color = "#b7bdf8"           # Lavender
-description_color = "#cad3f5"      # Text
-selection_prefix_color = "#f5bde6" # Pink
-list_prefix_color = "#494d64"      # Surface1
-indicator_color = "#f5a97f"        # Peach
-separator_color = "#494d64"        # Surface1
 
 header = """
 $(
@@ -54,19 +45,14 @@ url_encode = true
 unbind_proc = true
 
 [[modules]]
-description = "Browse apps with fsel"
-prefix = "apps"
-cmd = "fsel -d"
-
-[[modules]]
-description = "Search apps with fsel"
-prefix = "search"
+description = "browse apps with fsel"
+prefix = "app"
 cmd = 'fsel -d -ss "{}"'
 with_argument = true
 
 [[modules]]
-description = "Launch app directly"
-prefix = "app"
+description = "launch app directly"
+prefix = "prg"
 cmd = 'fsel -d -p "{}"'
 with_argument = true
 
