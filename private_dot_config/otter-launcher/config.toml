@@ -6,8 +6,8 @@ default_module = "app"
 cheatsheet_entry = "?"
 external_editor = "hx"
 
-# Catppuccin Macchiato colors.
 [interface]
+padding = [1, 2, 1, 2]
 suggestion_mode = "list"
 suggestion_position = "bottom"
 
