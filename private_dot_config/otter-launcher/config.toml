@@ -1,6 +1,7 @@
 [general]
 height = 0
 empty_module = "apps"
+alternative_module = "kk"
 default_module = "search"
 cheatsheet_entry = "?"
 external_editor = "hx"
