@@ -93,11 +93,6 @@ prefix = "not"
 cmd = "$HOME/.sh/mako-menu"
 
 [[modules]]
-description = "switch display profile"
-prefix = "mon"
-cmd = "$HOME/.sh/fsel-kanshi"
-
-[[modules]]
 description = "power actions"
 prefix = "pwr"
 cmd = '$HOME/.sh/fsel-power "{}"'

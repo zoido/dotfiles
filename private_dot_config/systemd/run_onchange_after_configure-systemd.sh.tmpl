@@ -15,7 +15,6 @@ systemctl --user enable podman.socket
 systemctl --user add-wants niri.service 1password.service
 systemctl --user add-wants niri.service espanso.service
 systemctl --user add-wants niri.service handy.service
-systemctl --user add-wants niri.service kanshi.service
 systemctl --user add-wants niri.service mako.service
 systemctl --user add-wants niri.service soteria.service
 systemctl --user add-wants niri.service swaybg.service
@@ -26,4 +25,5 @@ systemctl --user add-wants niri.service cclipd.service
 
 {{- if .laptop }}
 systemctl --user add-wants niri.service batsignal.service
+systemctl --user add-wants niri.service kanshi.service
 {{- end }}
