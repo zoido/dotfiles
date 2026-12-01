@@ -34,10 +34,10 @@ f = ":format"
 R = [":reload-all", ":config-reload", ":lsp-restart"]
 
 "/" = ":sh ~/.sh/term-run -- scooter" # Run scooter (find and replace).
-L = ":sh ~/.sh/term-run -- lf $(dirname %{buffer_name})" # Open lf in the dir of current buffer.
+L = ':sh ~/.sh/term-run -- lf "$(dirname %{buffer_name})"' # Open lf in the dir of current buffer.
 l = ":sh ~/.sh/term-run -- lf" # Open lf.
 
-T = ":sh ~/.sh/term-run --cwd $(dirname %{buffer_name}) -- fish"
+T = ':sh ~/.sh/term-run --cwd "$(dirname %{buffer_name})" -- fish'
 t = ":sh ~/.sh/term-run -- fish"
 
 k = "remove_selections" # Default binding conflicts with zellij.
