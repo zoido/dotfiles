@@ -41,16 +41,8 @@ keybindings:
       command: >
         ~/.sh/term-run --cwd {{.RepoPath}} -- env GH_REPO={{.RepoName}}
         fish -c "
-        ~/.sh/confirm-pr {{.PrNumber}} 'Rebase, approve & auto merge' || exit 0;
+        ~/.sh/confirm-pr {{.PrNumber}} 'Activate, approve & auto merge' || exit 0;
         ~/.sh/approve-and-merge-pr {{.PrNumber}} || read -P 'Press enter to close...'
-        "
-    - key: U
-      name: Rebase, Re-sign & Push
-      command: >
-        ~/.sh/term-run --cwd {{.RepoPath}} -- env GH_REPO={{.RepoName}}
-        fish -c "
-        ~/.sh/confirm-pr {{.PrNumber}} 'Rebase, re-sign & force push' || exit 0;
-        ~/.sh/rebase-and-push-pr {{.PrNumber}} || read -P 'Press enter to close...'
         "
     - key: d
       name: Diff

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# rebase-and-push-pr
+# activate-pr
 #
-# Rebases a PR branch onto the latest remote target branch, re-signing every
-# commit, and force-pushes the result.
+# Pushes an empty, signed commit to a PR branch. The new push starts the CI
+# checks again and adds a signed commit to the PR.
 #
 # The work happens in a new, detached worktree that is removed afterwards,
 # so local branches and existing worktrees are never used or changed.
 #
-# Usage: rebase-and-push-pr <pr-number>
+# Usage: activate-pr <pr-number>
 #
 # Run it from inside a clone of the PR's repository.
 #
@@ -18,8 +18,6 @@ set -euo pipefail
 
 # State shared with the EXIT trap, which runs after main returns.
 wt_dir=""
-base_remote=""
-base=""
 head_remote=""
 head=""
 step="starting"
@@ -66,10 +64,9 @@ print_diagnostics() {
     gum log --level error "Worktree: $wt_dir"
     git --no-pager -C "$wt_dir" status --short || true
 
-    local refs=(HEAD) ref
-    for ref in "$head_remote/$head" "$base_remote/$base"; do
-        git -C "$wt_dir" rev-parse --verify --quiet "$ref" >/dev/null && refs+=("$ref")
-    done
+    local refs=(HEAD)
+    git -C "$wt_dir" rev-parse --verify --quiet "$head_remote/$head" >/dev/null &&
+        refs+=("$head_remote/$head")
     gum log --level error "Recent history of ${refs[*]}:"
     git --no-pager -C "$wt_dir" log --oneline --graph --decorate --max-count=20 "${refs[@]}" || true
 }
@@ -79,16 +76,12 @@ cleanup() {
     local status=$?
     [[ $status -eq 0 ]] || print_diagnostics "$status"
     [[ -n "$wt_dir" ]] || return 0
-    git -C "$wt_dir" rebase --abort &>/dev/null || true
     git worktree remove --force "$wt_dir" || true
 }
 
-# Fetch the PR branch and the target branch from their remotes.
-fetch_branches() {
-    gum spin --show-output --title "Fetching $head_remote/$head and $base_remote/$base..." -- bash -c '
-        git fetch "$1" "$2" &&
-        git fetch "$3" "$4"
-    ' _ "$head_remote" "$head" "$base_remote" "$base"
+fetch_branch() {
+    gum spin --show-output --title "Fetching $head_remote/$head..." -- \
+        git fetch "$head_remote" "$head"
 }
 
 # Create a new, detached worktree at the remote PR head.
@@ -99,22 +92,16 @@ create_worktree() {
     git worktree add --quiet --detach "$wt_dir" "$head_remote/$head"
 }
 
-# Rebase onto the remote target branch. The rebase is forced so every commit
-# is rewritten and re-signed.
-rebase() {
-    local number=$1
-    gum spin --show-output --title "Rebasing PR #$number onto $base_remote/$base..." -- \
-        git -C "$wt_dir" rebase --force-rebase --gpg-sign "$base_remote/$base"
+commit() {
+    git -C "$wt_dir" commit --quiet --allow-empty --gpg-sign --message "Activate PR"
 }
 
-# Force-push the rebased commits to the PR branch. The push only succeeds if
-# the remote PR branch still points at the commit fetched earlier.
+# Push the new commit to the PR branch. The push is a fast-forward, so it
+# fails if someone pushed to the PR branch after the fetch.
 push() {
-    local number=$1 expected
-    expected=$(git rev-parse "$head_remote/$head")
+    local number=$1
     gum spin --show-output --title "Pushing PR #$number..." -- \
-        git -C "$wt_dir" push --force-with-lease="refs/heads/$head:$expected" \
-        "$head_remote" "HEAD:refs/heads/$head"
+        git -C "$wt_dir" push "$head_remote" "HEAD:refs/heads/$head"
 }
 
 main() {
@@ -123,35 +110,31 @@ main() {
 
     check_dependencies
 
-    local pr_json base_repo head_repo title
+    local pr_json head_repo title
     step="reading the PR details"
-    pr_json=$(gh pr view "$number" --json baseRefName,headRefName,headRepository,headRepositoryOwner,title,url)
+    pr_json=$(gh pr view "$number" --json headRefName,headRepository,headRepositoryOwner,title)
     title=$(echo "$pr_json" | jq -r '.title')
-    base=$(echo "$pr_json" | jq -r '.baseRefName')
     head=$(echo "$pr_json" | jq -r '.headRefName')
-    # Extract "owner/repo" from e.g. "https://github.com/owner/repo/pull/123".
-    base_repo=$(echo "$pr_json" | jq -r '.url | split("/") | .[3:5] | join("/")')
     head_repo=$(echo "$pr_json" | jq -r '"\(.headRepositoryOwner.login)/\(.headRepository.name)"')
 
     trap cleanup EXIT
 
-    step="finding the remotes"
-    base_remote=$(find_remote "$base_repo")
+    step="finding the remote"
     head_remote=$(find_remote "$head_repo")
 
-    step="fetching the branches"
-    fetch_branches
+    step="fetching the branch"
+    fetch_branch
 
     step="creating the worktree"
     create_worktree "$number"
 
-    step="rebasing onto $base_remote/$base"
-    rebase "$number"
+    step="committing"
+    commit
 
     step="pushing to $head_remote/$head"
     push "$number"
 
-    gum log --level info "PR #$number ($title) rebased onto $base_remote/$base and pushed."
+    gum log --level info "PR #$number ($title) activated."
 }
 
 main "$@"

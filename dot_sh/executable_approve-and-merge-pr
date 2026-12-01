@@ -2,8 +2,8 @@
 #
 # approve-and-merge-pr
 #
-# Rebases a PR onto the latest remote target branch and pushes it, then
-# approves the PR and enables auto merge.
+# Activates a PR with an empty, signed commit, marks it as ready, approves
+# it, and enables auto merge.
 #
 # Usage: approve-and-merge-pr <pr-number>
 #
@@ -40,7 +40,11 @@ main() {
     local title
     title=$(gh pr view "$number" --json title --jq '.title')
 
-    "$HOME/.sh/rebase-and-push-pr" "$number"
+    "$HOME/.sh/activate-pr" "$number"
+
+    # It is a no-op if the PR is not a draft.
+    gum spin --show-output --title "Marking PR #$number as ready..." -- \
+        gh pr ready "$number" || true
 
     gum spin --show-output --title "Approving PR #$number..." -- \
         gh pr review "$number" --approve
