@@ -132,6 +132,7 @@ packages:
   - tinymist # Typst LSP.
   - tombi # TOML formatter and linter.
   - traefik
+  - trayd-git # System tray daemon.
   - trash-cli # Optional dependency of Obsidian for moving files to trash.
   - ttf-jetbrains-mono-nerd
   - ttf-roboto

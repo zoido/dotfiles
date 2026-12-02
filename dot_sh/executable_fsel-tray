@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Opens the menu of a tray item chosen with fsel. trayd must run.
+
+set -euo pipefail
+
+if ! items=$(trayctl items 2>/dev/null); then
+    notify-send "Tray" "trayd is not running."
+    exit 1
+fi
+
+lines=$(jq -r '
+    .[]
+    | (.title // .tooltip_title // .icon_handle // .app_id) as $name
+    | (.tooltip_title // "") as $tip
+    | (if $tip != "" and $tip != $name then "\($name) (\($tip))" else $name end) as $label
+    | [.app_id, ($label | gsub("[\t\n]"; " "))]
+    | @tsv
+' <<<"$items")
+if [[ -z $lines ]]; then
+    notify-send "Tray" "The tray is empty."
+    exit 0
+fi
+
+app_id=$(
+    FSEL_DMENU_TITLE_PANEL_HEIGHT_PERCENT=0 \
+        fsel --dmenu --only-match --delimiter $'\t' --with-nth 2 --match-nth 2 --accept-nth 1 <<<"$lines"
+) || exit 0
+[[ -n $app_id ]] || exit 0
+
+# The menu shows the name of the chosen app in the fsel panel above the rows.
+export FSEL_TRAY_APP_NAME
+FSEL_TRAY_APP_NAME=$(awk -F'\t' -v id="$app_id" '$1 == id { print $2; exit }' <<<"$lines")
+menu_cmd="FSEL_DMENU_TITLE_PANEL_HEIGHT_PERCENT=10 fsel --dmenu --only-match --preview 'printf %s \"\$FSEL_TRAY_APP_NAME\"'"
+
+if ! trayctl menu --app-id "$app_id" --dmenu-cmd "$menu_cmd"; then
+    trayctl activate --app-id "$app_id"
+fi

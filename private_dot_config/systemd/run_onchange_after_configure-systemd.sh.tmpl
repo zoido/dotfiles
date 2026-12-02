@@ -22,6 +22,7 @@ systemctl --user add-wants niri.service swayidle.service
 systemctl --user add-wants niri.service swayosd.service
 systemctl --user add-wants niri.service udiskie.service
 systemctl --user add-wants niri.service cclipd.service
+systemctl --user add-wants niri.service trayd.service
 
 {{- if .laptop }}
 systemctl --user add-wants niri.service batsignal.service

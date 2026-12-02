@@ -1,0 +1,9 @@
+[Unit]
+Description=trayd system tray daemon
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/trayd run
+Restart=on-failure

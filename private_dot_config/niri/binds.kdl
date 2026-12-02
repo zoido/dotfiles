@@ -299,6 +299,7 @@ binds {
     Mod+Control+Space cooldown-ms=1000 repeat=false hotkey-overlay-title="Switch Windows: fsel" { spawn-sh "ghostty +new-window --title=dev.zoid.launcher.windows -e ~/.sh/fsel-windows"; }
     Mod+Semicolon cooldown-ms=1000 repeat=false hotkey-overlay-title="Emoji Picker: fsel" { spawn-sh "ghostty +new-window --title=dev.zoid.launcher.emoji -e ~/.sh/fsel-emoji"; }
     Mod+N cooldown-ms=1000 repeat=false hotkey-overlay-title="Notification Actions: mako" { spawn-sh "ghostty +new-window --title=dev.zoid.launcher -e ~/.sh/mako-menu"; }
+    Mod+T cooldown-ms=1000 repeat=false hotkey-overlay-title="Tray Menu: trayd" { spawn-sh "ghostty +new-window --title=dev.zoid.launcher -e ~/.sh/fsel-tray"; }
 
     Mod+Ctrl+Shift+A hotkey-overlay-title="Pi Assistant" { spawn-sh "ghostty --class=dev.zoid.pi-assistant --theme='Catppuccin Frappe' -e ~/.local/bin/pi-assistant"; }
 
