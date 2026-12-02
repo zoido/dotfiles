@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#
+# pi-helix-result
+#
+# Prints the result of the newest pi-helix-scratch run. Use it with the
+# Helix `:pipe` command to replace the selection. The output ends with a
+# newline only if the original selection ended with one.
+#
+# Usage: pi-helix-result
+#
+set -euo pipefail
+
+dir="$HOME/.cache/pi-helix/last"
+
+if [[ ! -f $dir/result ]]; then
+    echo "$(basename "$0"): no result in $dir" >&2
+    exit 1
+fi
+
+result=$(cat "$dir/result")
+if [[ $(tail -c1 "$dir/input" | od -An -c) == *'\n'* ]]; then
+    printf '%s\n' "$result"
+else
+    printf '%s' "$result"
+fi

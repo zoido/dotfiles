@@ -16,6 +16,7 @@ file-types = [
   { glob = "executable_lf-thumb-*" },
   { glob = "executable_mako-menu" },
   { glob = "executable_pi-assistant" },
+  { glob = "executable_pi-helix*" },
 ]
 
 [[language]]

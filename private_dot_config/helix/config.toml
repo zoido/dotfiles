@@ -46,6 +46,21 @@ k = "remove_selections" # Default binding conflicts with zellij.
 k = "remove_selections" # Default binding conflicts with zellij.
 
 
+[keys.normal.space.space.i]
+# pi coding agent.
+
+i = ':pipe-to ~/.sh/pi-helix "%{buffer_name}" %{selection_line_start} %{selection_line_end} %{language}' # Work on the cursor or the selection.
+S = ':pipe-to ~/.sh/pi-helix-scratch %{language}' # Change the selection without project context.
+p = ':pipe ~/.sh/pi-helix-result' # Replace the selection with the last scratch result.
+
+[keys.select.space.space.i]
+# pi coding agent.
+
+i = ':pipe-to ~/.sh/pi-helix "%{buffer_name}" %{selection_line_start} %{selection_line_end} %{language}' # Work on the cursor or the selection.
+S = ':pipe-to ~/.sh/pi-helix-scratch %{language}' # Change the selection without project context.
+p = ':pipe ~/.sh/pi-helix-result' # Replace the selection with the last scratch result.
+
+
 [keys.select.space.space.r]
 # Rendering.
 

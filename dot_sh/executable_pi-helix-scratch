@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+#
+# pi-helix-scratch
+#
+# Opens pi in a new pane to change the selection that Helix sends on stdin.
+# pi runs in a new temporary directory, without AGENTS.md files and without a
+# saved session. It can only write the file `result` there. Use
+# pi-helix-result to put the result back into Helix.
+#
+# Each run gets a directory in ~/.cache/pi-helix. The link
+# ~/.cache/pi-helix/last points to the newest one. The script deletes
+# directories older than 7 days.
+#
+# Usage: pi-helix-scratch LANG < selection
+#
+set -euo pipefail
+
+(($# == 1)) || { echo "usage: $(basename "$0") LANG < selection" >&2; exit 1; }
+
+base="$HOME/.cache/pi-helix"
+mkdir -p "$base"
+find "$base" -mindepth 1 -maxdepth 1 -type d -name 'scratch.*' -mtime +7 -exec rm -rf {} +
+
+dir=$(mktemp -d -p "$base" scratch.XXXXXX)
+cat >"$dir/input"
+ln -sfn "$dir" "$base/last"
+
+ctx=$(mktemp --suffix=.json)
+jq -n --arg lang "$1" --rawfile text "$dir/input" \
+    '{mode: "scratch", lang: $lang, text: $text}' >"$ctx"
+
+exec ~/.sh/term-run --name pi --cwd "$dir" -- \
+    pi --helix-context "$ctx" --tools write --no-context-files --no-session

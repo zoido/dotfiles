@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+#
+# pi-helix
+#
+# Opens pi in a new pane for the selection that Helix sends on stdin. pi runs
+# in the current directory with the default tools and can edit files
+# directly. If the selection is only the cursor, pi gets the file and line.
+# Otherwise, it also gets the selected text. Reload the buffer in Helix after
+# pi is done. The editor shows `/helix `, so you only type the task.
+#
+# Usage: pi-helix FILE START END LANG < selection
+#
+set -euo pipefail
+
+(($# == 4)) || { echo "usage: $(basename "$0") FILE START END LANG < selection" >&2; exit 1; }
+
+ctx=$(mktemp --suffix=.json)
+jq -n --arg file "$1" --argjson start "$2" --argjson end "$3" --arg lang "$4" \
+    --rawfile text /dev/stdin \
+    '{mode: "project", file: $file, start: $start, end: $end, lang: $lang, text: $text}' >"$ctx"
+
+exec ~/.sh/term-run --name pi --cwd "$PWD" -- pi --helix-context "$ctx"
