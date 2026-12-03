@@ -29,6 +29,10 @@ keybind = ctrl+enter=unbind
 # Open the screen in the default text editor.
 keybind = ctrl+shift+u=write_screen_file:open
 
+# Espanso pastes expansions with Shift+Insert. Paste the clipboard, not the
+# primary selection, so that expansions work.
+keybind = shift+insert=paste_from_clipboard
+
 # Unbind Ghostty splits because Zellij manages panes.
 keybind = ctrl+shift+o=unbind
 keybind = ctrl+shift+e=unbind
