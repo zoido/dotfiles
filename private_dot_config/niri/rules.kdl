@@ -79,6 +79,14 @@ window-rule {
     default-window-height { fixed 520; }
 }
 
+// Float the URL picker that Helix opens. Keep this after the Ghostty rule so its size overrides default-column-width.
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"# title=r#"^dev\.zoid\.xurls$"#
+    open-floating true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 520; }
+}
+
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {

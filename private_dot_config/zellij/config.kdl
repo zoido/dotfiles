@@ -266,7 +266,7 @@ keybinds clear-defaults=true {
     normal {
         bind "Alt u" {
             DumpScreen "/tmp/zellij-screen-dump";
-            Run "tv" "zellij-xurls" {
+            Run "env" "XURLS_FILE=/tmp/zellij-screen-dump" "tv" "xurls" {
                 floating true
                 move_to_focused_tab true
                 close_on_exit true

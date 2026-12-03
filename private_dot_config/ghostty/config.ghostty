@@ -26,6 +26,9 @@ gtk-quick-terminal-namespace = ghostty-quick-terminal
 # Pass Ctrl+Enter through to programs.
 keybind = ctrl+enter=unbind
 
+# Open the screen in the default text editor.
+keybind = ctrl+shift+u=write_screen_file:open
+
 # Unbind Ghostty splits because Zellij manages panes.
 keybind = ctrl+shift+o=unbind
 keybind = ctrl+shift+e=unbind

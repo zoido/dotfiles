@@ -1,12 +1,12 @@
 [metadata]
-name = "zellij-xurls"
-description = "Select URLs from zelij dump"
+name = "xurls"
+description = "Select URLs from the file in $XURLS_FILE"
 requirements = ["xurls"]
 
 [source]
 command = [
-  { name = "strict", run = "xurls < /tmp/zellij-screen-dump | sort -u" },
-  { name = "lax", run = "xurls -r < /tmp/zellij-screen-dump | sort -u" },
+  { name = "strict", run = "xurls < \"$XURLS_FILE\" | sort -u" },
+  { name = "lax", run = "xurls -r < \"$XURLS_FILE\" | sort -u" },
 ]
 
 [keybindings]

@@ -40,6 +40,8 @@ l = ":sh ~/.sh/term-run -- lf" # Open lf.
 T = ':sh ~/.sh/term-run --cwd "$(dirname %{buffer_name})" -- fish'
 t = ":sh ~/.sh/term-run -- fish"
 
+u = ':sh ~/.sh/term-run --name dev.zoid.xurls -- env XURLS_FILE=%{buffer_name} tv xurls' # Pick a URL from the file.
+
 k = "remove_selections" # Default binding conflicts with zellij.
 
 [keys.select.space.space]
