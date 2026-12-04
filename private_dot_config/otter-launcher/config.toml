@@ -87,3 +87,10 @@ prefix = "z"
 cmd = 'dir=$(zoxide query -- {}) && ghostty +new-window --working-directory="$dir"'
 with_argument = true
 unbind_proc = true
+
+[[modules]]
+description = "run command in terminal"
+prefix = "$"
+cmd = "$HOME/.sh/term-run -- fish -c '{}'"
+with_argument = true
+unbind_proc = true
