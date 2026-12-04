@@ -1,0 +1,7 @@
+{
+  "credHelpers": {
+    "905418396056.dkr.ecr.us-east-1.amazonaws.com": "ecr-login-cloud-dev",
+    "353750902984.dkr.ecr.us-east-1.amazonaws.com": "ecr-login-ecr",
+    "926522735405.dkr.ecr.us-east-1.amazonaws.com": "ecr-login-shared-services-ecr"
+  }
+}
