@@ -57,28 +57,6 @@ cmd = 'fsel -d -p "{}"'
 with_argument = true
 
 [[modules]]
-description = "clipboard history"
-prefix = "cl"
-cmd = "$HOME/.sh/fsel-clipboard"
-
-[[modules]]
-description = "tray menu"
-prefix = "tr"
-cmd = "$HOME/.sh/fsel-tray"
-
-[[modules]]
-description = "switch window"
-prefix = "win"
-cmd = "ghostty +new-window --title=dev.zoid.launcher.windows -e $HOME/.sh/fsel-windows"
-unbind_proc = true
-
-[[modules]]
-description = "pick emoji"
-prefix = "em"
-cmd = "ghostty +new-window --title=dev.zoid.launcher.emoji -e $HOME/.sh/fsel-emoji"
-unbind_proc = true
-
-[[modules]]
 description = "power actions"
 prefix = "pwr"
 cmd = '$HOME/.sh/fsel-power "{}"'
@@ -92,14 +70,14 @@ with_argument = true
 
 [[modules]]
 description = "open lf in zoxide dir"
-prefix = "lf"
+prefix = "zlf"
 cmd = 'dir=$(zoxide query -- {}) && ghostty +new-window --working-directory="$dir" --command=lf'
 with_argument = true
 unbind_proc = true
 
 [[modules]]
 description = "open terminal in zoxide dir"
-prefix = "t"
+prefix = "z"
 cmd = 'dir=$(zoxide query -- {}) && ghostty +new-window --working-directory="$dir"'
 with_argument = true
 unbind_proc = true
