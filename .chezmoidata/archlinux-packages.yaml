@@ -125,6 +125,7 @@ packages:
   - swayidle # Wayland idle manager.
   - swaylock # Wayland lock screen.
   - swayosd # On-screen display for volume and brightness keys.
+  - syncthing # Continuous file sync between devices.
   - systemd-lsp
   - taplo-cli # TOML LSP.
   - tealdeer # TLDR client.
