@@ -1,7 +1,7 @@
 [general]
 height = 0
 empty_module = "app"
-alternative_module = "kk"
+alternative_module = "/"
 default_module = "app"
 cheatsheet_entry = "?"
 external_editor = "hx"
@@ -30,7 +30,7 @@ printf '\x1b[32;1m> \x1b[0m%s' "$now")"""
 
 [[modules]]
 description = "kagi search"
-prefix = "kk"
+prefix = "/"
 cmd = "xdg-open https://kagi.com/search?q='{}'"
 with_argument = true
 url_encode = true
