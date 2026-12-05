@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Syncthing
+GenericName=File Synchronization
+Comment=Open the Syncthing web interface
+TryExec=syncthing
+Exec=syncthing browser
+Terminal=false
+Type=Application
+Keywords=sync;file;synchronization;
+Icon=syncthing
+Categories=Network;FileTransfer;
+StartupNotify=false
