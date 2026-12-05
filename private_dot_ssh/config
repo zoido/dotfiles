@@ -6,13 +6,16 @@ Host kraken
     HostName 10.2.10.108
     ForwardAgent yes
 
+Host homeassitant
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+
+
 # Set alternative access for Git repos for the environments where normal SSH
 # is blocked
 
 Host github.com
     Hostname ssh.github.com
-    Port 443
-
-Host bitbucket.org
-    Hostname altssh.bitbucket.org
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
     Port 443

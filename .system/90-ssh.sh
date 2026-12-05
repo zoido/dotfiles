@@ -1,6 +1,9 @@
 #!/bin/bash
 
-# Installs OpenSSH and lets only the user zoid log in, and only with a public key.
+# Installs OpenSSH and lets only the user zoid log in, and only with an
+# mldsa44-ed25519 or RSA (3072 bits or more) public key. Key exchange
+# uses only the hybrid post-quantum mlkem768x25519-sha256 or
+# sntrup761x25519-sha512 methods.
 
 set -eo pipefail
 
@@ -23,6 +26,9 @@ PubkeyAuthentication yes
 PasswordAuthentication no
 KbdInteractiveAuthentication no
 AuthenticationMethods publickey
+PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519,rsa-sha2-512,rsa-sha2-256
+RequiredRSASize 3072
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
 AllowUsers ${user}
 EOF
 chmod 644 "${conf_file}"
@@ -34,7 +40,7 @@ sshd -t
 systemctl enable --now sshd.service
 systemctl reload sshd.service
 
-sshd -T | grep -Ei '^(permitrootlogin|pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|authenticationmethods|allowusers) '
+sshd -T | grep -Ei '^(permitrootlogin|pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|authenticationmethods|pubkeyacceptedalgorithms|requiredrsasize|kexalgorithms|allowusers) '
 
 authorized_keys="$(getent passwd "${user}" | cut -d: -f6)/.ssh/authorized_keys"
 if [[ ! -s "${authorized_keys}" ]]; then

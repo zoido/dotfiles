@@ -63,26 +63,26 @@ cmd = '$HOME/.sh/fsel-power "{}"'
 with_argument = true
 
 [[modules]]
-description = "add note to daily note"
+description = "add note to daily inbox"
 prefix = "in"
-cmd = '$HOME/.sh/obsidian-daily-add n Notes "{}"'
+cmd = '$HOME/.sh/obsidian-daily-add n Inbox "{}"'
 with_argument = true
 
 [[modules]]
-description = "open lf in zoxide dir"
+description = "lf in zoxide dir"
 prefix = "zlf"
 cmd = 'dir=$(zoxide query -- {}) && ghostty +new-window --working-directory="$dir" --command=lf'
 with_argument = true
 unbind_proc = true
 
 [[modules]]
-description = "pick zoxide dir and open terminal"
+description = "terminal in zoxide dir (interactive)"
 prefix = "zi"
 cmd = 'dir=$(zoxide query -l -- {} | fsel --dmenu --only-match) && ghostty +new-window --working-directory="$dir"'
 with_argument = true
 
 [[modules]]
-description = "open terminal in zoxide dir"
+description = "terminal in zoxide dir"
 prefix = "z"
 cmd = 'dir=$(zoxide query -- {}) && ghostty +new-window --working-directory="$dir"'
 with_argument = true
