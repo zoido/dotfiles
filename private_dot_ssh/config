@@ -7,6 +7,8 @@ Host kraken
     ForwardAgent yes
 
 Host homeassitant
+    User root
+    HostName 10.2.10.140
     HostKeyAlgorithms +ssh-rsa
     PubkeyAcceptedAlgorithms +ssh-rsa
     KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
