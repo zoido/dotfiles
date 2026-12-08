@@ -25,5 +25,4 @@ sync_frequency = "5m"
 autostart = true
 
 [threads]
-enter_accept = true
-capture = true
+capture = false
