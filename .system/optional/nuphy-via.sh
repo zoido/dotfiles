@@ -25,11 +25,3 @@ EOF
 udevadm control --reload-rules
 udevadm trigger --subsystem-match=hidraw --action=change
 
-cat <<EOF
-Configure the keyboard:
-1. Connect the keyboard with a USB cable and set its mode switch to wired.
-2. Open https://usevia.app in Chromium.
-3. In Settings, turn on "Show Design tab".
-4. In the Design tab, load ${definition}.
-5. In the Configure tab, select the keyboard.
-EOF
