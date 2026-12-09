@@ -17,6 +17,7 @@ abbr -a ggl 'git log -1 --format=%s\n\n%b'
 abbr -a ga 'git add'
 abbr -a gaa 'git add --all'
 abbr -a gan 'git add --intent-to-add'
+abbr -a gana 'git add --intent-to-add --all'
 
 # Branch
 abbr -a gb 'git branch'
