@@ -47,7 +47,7 @@ keybindings:
     - key: d
       name: Diff
       command: >
-        ~/.sh/term-run --cwd {{.RepoPath}} -- fish -c "gh pr diff {{.PrNumber}} -R {{.RepoName}} | DELTA_FEATURES=+ov-diff delta --paging=always"
+        ~/.sh/term-run --cwd {{.RepoPath}} -- fish -c "gh pr diff {{.PrNumber}} -R {{.RepoName}} | DELTA_FEATURES=+ov-diff-hold delta --paging=always"
     - key: D
       name: Review (tuicr)
       command: >

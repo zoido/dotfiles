@@ -90,11 +90,15 @@
     tabs = 4
 
 {{ if lookPath "ov" -}}
+{{- $ovDiff := `--section-delimiter '^(commit|\\s*[\\x{f459}\\x{eadf}\\x{f457}]|\\s*renamed:|added:|removed:|Δ)' --section-header --section-header-num 3 --section-start -1 --pattern '•'` }}
 [delta "ov"]
     pager = ov -F --section-start -1
 
 [delta "ov-diff"]
-    pager = ov -F --section-delimiter '^(commit|\\s*[\\x{f459}\\x{eadf}\\x{f457}]|\\s*renamed:|added:|removed:|Δ)' --section-header --section-header-num 3 --section-start -1 --pattern '•'
+    pager = ov -F {{ $ovDiff }}
+
+[delta "ov-diff-hold"]
+    pager = ov {{ $ovDiff }}
 
 [delta "ov-log"]
     pager = ov -F --section-delimiter '^commit' --section-start -1 --section-header-num 3 --memory-limit 100
