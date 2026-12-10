@@ -6,10 +6,10 @@ packages:
         commit: 300432a9e4c473229a7049ab61b8ca2522d9214c # v2.1.2
       - repo: max-sixty/worktrunk
         skill: wt-switch-create
-        commit: da19a7ac8fc58b33e49ae840e5bb24f4de0661cc # v0.83.0
+        commit: b2768bdda533a4c8ceeb5c57af53dcbc723e8cba # v0.84.0
       - repo: max-sixty/worktrunk
         skill: worktrunk
-        commit: da19a7ac8fc58b33e49ae840e5bb24f4de0661cc # v0.83.0
+        commit: b2768bdda533a4c8ceeb5c57af53dcbc723e8cba # v0.84.0
       - repo: anthropics/skills
         skill: skill-creator
         commit: e4bb5d960d87126ff3b3a8af1a104b7db67560ba # main (2026-11-16)
