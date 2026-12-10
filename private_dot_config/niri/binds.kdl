@@ -301,8 +301,6 @@ binds {
     Mod+N cooldown-ms=1000 repeat=false hotkey-overlay-title="Notification Actions: mako" { spawn-sh "ghostty +new-window --title=dev.zoid.launcher -e ~/.sh/mako-menu"; }
     Mod+T cooldown-ms=1000 repeat=false hotkey-overlay-title="Tray Menu: trayd" { spawn-sh "ghostty +new-window --title=dev.zoid.launcher -e ~/.sh/fsel-tray"; }
 
-    Mod+Ctrl+Shift+A hotkey-overlay-title="Pi Assistant" { spawn-sh "ghostty --class=dev.zoid.pi-assistant --theme='Catppuccin Frappe' -e ~/.local/bin/pi-assistant"; }
-
     Mod+Shift+O { focus-workspace "pleasure";}
     Mod+Shift+P { focus-workspace "productivity";}
 

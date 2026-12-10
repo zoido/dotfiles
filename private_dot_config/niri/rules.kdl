@@ -25,20 +25,6 @@ window-rule {
     open-floating true
 }
 
-// Float the Pi assistant window.
-window-rule {
-    match app-id=r#"^dev\.zoid\.pi-assistant$"#
-    open-floating true
-    default-column-width { proportion 0.4; }
-    default-window-height { proportion 0.6; }
-
-    // Catppuccin Frappé mauve, so the window differs from other windows.
-    border {
-        active-color "#ca9ee6"
-        inactive-color "#665a7e"
-    }
-}
-
 // Blur the area behind the semi-transparent Ghostty windows.
 window-rule {
     match app-id=r#"^com\.mitchellh\.ghostty$"#

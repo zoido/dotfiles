@@ -63,7 +63,6 @@ packages:
   - jolt # Battery and energy monitor TUI.
   - jq
   - k9s
-  - kagi-cli # Kagi search from the command line. The Pi assistant uses its MCP server.
   - kanshi # Dynamix output configuration with wayland.
   - kitty # Provides 'kitten icat' to show images in the terminal.
   - kiwix-desktop # Offline reader for Wikipedia and other web content.
