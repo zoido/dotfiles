@@ -79,6 +79,7 @@ packages:
   - marksman # Markdown LSP.
   - mpv # Video player.
   - niri
+  - npm
   - noto-fonts # Sans font for mpv subtitles with wide script coverage.
   - noto-fonts-cjk # Chinese, Japanese, and Korean fonts.
   - noto-fonts-emoji

@@ -25,6 +25,9 @@ packages:
       - repo: agavra/tuicr
         skill: tuicr
         commit: 502c435dbd1f4d4814e580eb476dad19f478cd70 # v0.30.0
+      - repo: blader/humanizer
+        skill: humanizer
+        commit: b48c832f0f809c1b5658edbb838c2521b72f2413 # v4.0.0
     local:
       - change-scope
       - classifiers
@@ -32,5 +35,4 @@ packages:
       - git-branch-stacking
       - gitmoji
       - go-code-guidelines
-      - humanizer # Vendored from blader/humanizer v4.0.0 (b48c832): gh skill cannot install a root-level SKILL.md.
       - pr-guidelines
