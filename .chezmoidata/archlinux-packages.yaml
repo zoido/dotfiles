@@ -36,7 +36,6 @@ packages:
   - fx # Interactive JSON viewer.
   - fzf
   - gdu # 'du' alternative.
-  - ghostty
   - git-delta # Syntax-highlighting pager for diffs.
   - github-cli
   - git-spice-bin # Stacked git branches.

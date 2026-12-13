@@ -25,11 +25,11 @@ window-rule {
     open-floating true
 }
 
-// Blur the area behind the semi-transparent Ghostty windows.
+// Blur the area behind semi-transparent Zellij terminal windows.
 window-rule {
-    match app-id=r#"^com\.mitchellh\.ghostty$"#
+    match app-id=r#"^dev\.zellij\.Zellij$"#
 
-    // Let Ghostty pick its own width, for example from window-width in its config.
+    // Let Zellij pick its own width from its configuration.
     default-column-width {}
 
     // Keep the border from filling the area behind the transparent window.
@@ -43,9 +43,9 @@ window-rule {
     }
 }
 
-// Float the launcher popup window. Keep this after the Ghostty rule so its size overrides default-column-width.
+// Float the launcher popup window. Keep this after the Zellij rule so its size overrides default-column-width.
 window-rule {
-    match app-id=r#"^com\.mitchellh\.ghostty$"# title=r#"^dev\.zoid\.launcher(\.|$)"#
+    match app-id=r#"^dev\.zellij\.Zellij$"# title=r#"^dev\.zoid\.launcher(\.|$)"#
     open-floating true
     default-column-width { fixed 500; }
     default-window-height { fixed 570; }
@@ -53,23 +53,15 @@ window-rule {
 
 // Give the emoji picker more room for its preview panel.
 window-rule {
-    match app-id=r#"^com\.mitchellh\.ghostty$"# title=r#"^dev\.zoid\.launcher\.emoji$"#
+    match app-id=r#"^dev\.zellij\.Zellij$"# title=r#"^dev\.zoid\.launcher\.emoji$"#
     default-column-width { fixed 760; }
     default-window-height { fixed 520; }
 }
 
 // Give the window switcher room for long window titles.
 window-rule {
-    match app-id=r#"^com\.mitchellh\.ghostty$"# title=r#"^dev\.zoid\.launcher\.windows$"#
+    match app-id=r#"^dev\.zellij\.Zellij$"# title=r#"^dev\.zoid\.launcher\.windows$"#
     default-column-width { fixed 1100; }
-    default-window-height { fixed 520; }
-}
-
-// Float the URL picker that Helix opens. Keep this after the Ghostty rule so its size overrides default-column-width.
-window-rule {
-    match app-id=r#"^com\.mitchellh\.ghostty$"# title=r#"^dev\.zoid\.xurls$"#
-    open-floating true
-    default-column-width { fixed 900; }
     default-window-height { fixed 520; }
 }
 

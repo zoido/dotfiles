@@ -9,7 +9,7 @@ map . set hidden!
 map ad push %mkdir<space>-p<space>
 map af push %touch<space>
 map T $~/.sh/term-run --cwd "$PWD" -- fish
-map W &ghostty +new-window --working-directory="$PWD" --command=lf
+map W &TERM_RUN_MODE=window zellij terminal --working-directory="$PWD" -e lf
 
 # Commands to use Zoxide.
 cmd z %{{

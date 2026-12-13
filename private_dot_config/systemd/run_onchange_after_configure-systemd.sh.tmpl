@@ -3,7 +3,6 @@ set -euo pipefail
 
 systemctl --user daemon-reload
 
-systemctl --user enable app-com.mitchellh.ghostty.service --now
 systemctl --user enable llama-server.service --now
 systemctl --user enable oo7-daemon.service --now
 systemctl --user enable pipewire-pulse.socket --now
@@ -24,6 +23,7 @@ systemctl --user add-wants niri.service swayosd.service
 systemctl --user add-wants niri.service udiskie.service
 systemctl --user add-wants niri.service cclipd.service
 systemctl --user add-wants niri.service trayd.service
+systemctl --user add-wants niri.service zellij-terminal.service
 
 {{- if .laptop }}
 systemctl --user add-wants niri.service batsignal.service

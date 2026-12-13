@@ -71,20 +71,20 @@ with_argument = true
 [[modules]]
 description = "lf in zoxide dir"
 prefix = "zlf"
-cmd = 'dir=$(zoxide query -- {}) && ghostty +new-window --working-directory="$dir" --command=lf'
+cmd = 'dir=$(zoxide query -- {}) && TERM_RUN_MODE=window zellij terminal --working-directory="$dir" -e lf'
 with_argument = true
 unbind_proc = true
 
 [[modules]]
 description = "terminal in zoxide dir (interactive)"
 prefix = "zi"
-cmd = 'dir=$(zoxide query -l -- {} | fsel --dmenu --only-match) && ghostty +new-window --working-directory="$dir"'
+cmd = 'dir=$(zoxide query -l -- {} | fsel --dmenu --only-match) && zellij terminal --working-directory="$dir"'
 with_argument = true
 
 [[modules]]
 description = "terminal in zoxide dir"
 prefix = "z"
-cmd = 'dir=$(zoxide query -- {}) && ghostty +new-window --working-directory="$dir"'
+cmd = 'dir=$(zoxide query -- {}) && zellij terminal --working-directory="$dir"'
 with_argument = true
 unbind_proc = true
 

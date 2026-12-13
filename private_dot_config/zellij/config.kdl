@@ -505,6 +505,12 @@ theme "catppuccin-macchiato"
 terminal {
     font "JetBrainsMono Nerd Font"
     font_size 16
-    opacity 0.9
+    opacity 0.85
     window_decorations false
+    // Minimal size where I can move helix cursor to char 80 without scroll.
+    initial_columns 92
+    initial_rows 30
+    terminal_requests "new_session"
+    // Espanso pastes expansions with Shift+Insert.
+    paste_keys "Ctrl Shift v" "Shift Insert"
 }

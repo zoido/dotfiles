@@ -2,27 +2,31 @@
 #
 # term-run
 #
-# Runs a command in a new terminal window. The script picks the window type
+# Runs a command in a new terminal window or pane. The script picks the target
 # from the environment:
 #
-#   - Inside zellij, it opens a new pane with `zellij run`.
-#   - Inside Ghostty, it opens a new Ghostty window.
+#   - Inside a Zellij session (without --window or TERM_RUN_MODE=window), it
+#     opens a new pane with `zellij run`.
+#   - In a graphical session with Zellij installed, it opens a new Zellij
+#     terminal window.
 #   - If $TERMINAL is set, it opens a new window of that terminal.
 #   - In all other cases, it runs the command in the current terminal and
 #     waits for Enter when the command fails.
 #
 # The pane or window closes when the command exits.
 #
-# Usage: term-run [--name NAME] [--cwd DIR] [--] CMD [ARGS...]
+# Usage: term-run [--window] [--name NAME] [--cwd DIR] [--] CMD [ARGS...]
 #
-#   --name NAME  Title of the pane or window. $TERMINAL and direct mode
-#                ignore it.
+#   --window     Open a new terminal window even inside a Zellij session.
+#   --name NAME  Title of the pane. Only Zellij panes use it.
 #   --cwd DIR    Working directory of the command. The default is the current
 #                directory. The script resolves a relative DIR from the current
 #                directory.
 #
 set -euo pipefail
 
+use_window=0
+[[ ${TERM_RUN_MODE:-} == window ]] && use_window=1
 name=""
 cwd=""
 cmd=()
@@ -33,12 +37,13 @@ die() {
 }
 
 usage() {
-    die "usage: $(basename "$0") [--name NAME] [--cwd DIR] [--] CMD [ARGS...]"
+    die "usage: $(basename "$0") [--window] [--name NAME] [--cwd DIR] [--] CMD [ARGS...]"
 }
 
 parse_args() {
     while (($#)); do
         case "$1" in
+            --window) use_window=1; shift ;;
             --name) name="${2:?--name needs a value}"; shift 2 ;;
             --name=*) name="${1#*=}"; shift ;;
             --cwd) cwd="${2:?--cwd needs a value}"; shift 2 ;;
@@ -61,11 +66,15 @@ run_zellij() {
     zellij "${args[@]}" -- "${cmd[@]}" >/dev/null
 }
 
-run_ghostty() {
-    local args=(+new-window --working-directory="$cwd")
-    [[ -n $name ]] && args+=(--title="$name")
-    args+=(-e "${cmd[@]}")
-    ghostty "${args[@]}" &>/dev/null
+run_zellij_terminal() {
+    setsid -f env \
+        -u ZELLIJ \
+        -u ZELLIJ_SESSION_NAME \
+        -u ZELLIJ_SESSION_ID \
+        -u ZELLIJ_PANE_ID \
+        -u ZELLIJ_DESKTOP_TERMINAL \
+        TERM_RUN_MODE=window \
+        zellij terminal --working-directory "$cwd" -e "${cmd[@]}" &>/dev/null
 }
 
 run_terminal() {
@@ -86,10 +95,10 @@ run_direct() {
 main() {
     parse_args "$@"
 
-    if [[ -n ${ZELLIJ:-} ]]; then
+    if [[ -n ${ZELLIJ:-} && $use_window -eq 0 ]]; then
         run_zellij
-    elif [[ ${TERM_PROGRAM:-} == ghostty ]]; then
-        run_ghostty
+    elif command -v zellij >/dev/null 2>&1 && [[ -n ${WAYLAND_DISPLAY:-${DISPLAY:-}} ]]; then
+        run_zellij_terminal
     elif [[ -n ${TERMINAL:-} ]]; then
         run_terminal
     else
