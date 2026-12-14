@@ -1,5 +1,6 @@
 theme = "catppuccin-macchiato"
 diff_view = "side-by-side"
+advance_on_reviewed = true
 
 comment_types = [
   { id = "none", label = "none" },
@@ -10,3 +11,6 @@ comment_types = [
   { id = "fyi", definition = "information for later; no change expected now", color = "cyan" },
   { id = "nice", definition = "something done well; no action", color = "green" },
 ]
+
+[keys.normal]
+"q" = "write-quit"
