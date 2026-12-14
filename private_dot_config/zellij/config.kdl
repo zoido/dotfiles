@@ -492,6 +492,7 @@ show_release_notes false
 //   - one or more bar names, eg. "tab-bar" "status-bar"
 //
 // bars_hidden_on_start "none"
+bars_hidden_on_start "all"
 
 // Whether to briefly show what was hidden and how to show it again when bars are hidden
 // default is true
@@ -513,4 +514,5 @@ terminal {
     terminal_requests "new_session"
     // Espanso pastes expansions with Shift+Insert.
     paste_keys "Ctrl Shift v" "Shift Insert"
+    reuse_session_windows false
 }

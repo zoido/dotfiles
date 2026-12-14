@@ -71,7 +71,7 @@ with_argument = true
 [[modules]]
 description = "lf in zoxide dir"
 prefix = "zlf"
-cmd = 'dir=$(zoxide query -- {}) && TERM_RUN_MODE=window zellij terminal --working-directory="$dir" -e lf'
+cmd = 'dir=$(zoxide query -- {}) && zellij terminal --working-directory="$dir" -e lf'
 with_argument = true
 unbind_proc = true
 

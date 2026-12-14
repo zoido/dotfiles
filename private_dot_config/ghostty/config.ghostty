@@ -1,0 +1,71 @@
+font-size = 16
+font-family = "JetBrainsMono NF"
+
+theme = "Catppuccin Macchiato"
+window-decoration = none
+background-opacity = 0.85
+
+# Minimal size where I can move helic cursor to char 80 without scroll.
+window-width = 92
+window-height = 30
+
+quit-after-last-window-closed = false
+window-inherit-working-directory = true
+tab-inherit-working-directory = true
+split-inherit-working-directory = true
+
+copy-on-select = clipboard
+
+shell-integration = detect
+shell-integration-features = sudo,cursor,ssh-env,ssh-terminfo
+
+quick-terminal-position = center
+quick-terminal-size = 50%,50%
+gtk-quick-terminal-namespace = ghostty-quick-terminal
+
+# Pass Ctrl+Enter through to programs.
+keybind = ctrl+enter=unbind
+
+# Open the screen in the default text editor.
+keybind = ctrl+shift+u=write_screen_file:open
+
+# Espanso pastes expansions with Shift+Insert. Paste the clipboard, not the
+# primary selection, so that expansions work.
+keybind = shift+insert=paste_from_clipboard
+
+# Unbind Ghostty splits because Zellij manages panes.
+keybind = ctrl+shift+o=unbind
+keybind = ctrl+shift+e=unbind
+keybind = ctrl+shift+enter=unbind
+keybind = ctrl+alt+arrow_up=unbind
+keybind = ctrl+alt+arrow_down=unbind
+keybind = ctrl+alt+arrow_left=unbind
+keybind = ctrl+alt+arrow_right=unbind
+keybind = super+ctrl+[=unbind
+keybind = super+ctrl+]=unbind
+keybind = super+ctrl+shift+arrow_up=unbind
+keybind = super+ctrl+shift+arrow_down=unbind
+keybind = super+ctrl+shift+arrow_left=unbind
+keybind = super+ctrl+shift+arrow_right=unbind
+
+# Keep Super free for Niri.
+keybind = super+ctrl+shift+j=unbind
+
+# Keep Alt free for Zellij and terminal apps.
+keybind = alt+1=unbind
+keybind = alt+2=unbind
+keybind = alt+3=unbind
+keybind = alt+4=unbind
+keybind = alt+5=unbind
+keybind = alt+6=unbind
+keybind = alt+7=unbind
+keybind = alt+8=unbind
+keybind = alt+9=unbind
+keybind = alt+digit_1=unbind
+keybind = alt+digit_2=unbind
+keybind = alt+digit_3=unbind
+keybind = alt+digit_4=unbind
+keybind = alt+digit_5=unbind
+keybind = alt+digit_6=unbind
+keybind = alt+digit_7=unbind
+keybind = alt+digit_8=unbind

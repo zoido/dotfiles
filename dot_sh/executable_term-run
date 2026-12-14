@@ -5,19 +5,24 @@
 # Runs a command in a new terminal window or pane. The script picks the target
 # from the environment:
 #
-#   - Inside a Zellij session (without --window or TERM_RUN_MODE=window), it
-#     opens a new pane with `zellij run`.
+#   - In the Zellij desktop app ($TERM_PROGRAM is zellij) in a graphical
+#     session, it opens a new Zellij terminal window. The window manager
+#     places the window.
+#   - In a Zellij session in another terminal, it opens a new pane with
+#     `zellij run`.
 #   - In a graphical session with Zellij installed, it opens a new Zellij
 #     terminal window.
 #   - If $TERMINAL is set, it opens a new window of that terminal.
 #   - In all other cases, it runs the command in the current terminal and
 #     waits for Enter when the command fails.
 #
+# A pane gets $TERM_PROGRAM from the terminal that started its session. If
+# you attach to the session from another terminal, the result does not change.
+#
 # The pane or window closes when the command exits.
 #
-# Usage: term-run [--window] [--name NAME] [--cwd DIR] [--] CMD [ARGS...]
+# Usage: term-run [--name NAME] [--cwd DIR] [--] CMD [ARGS...]
 #
-#   --window     Open a new terminal window even inside a Zellij session.
 #   --name NAME  Title of the pane. Only Zellij panes use it.
 #   --cwd DIR    Working directory of the command. The default is the current
 #                directory. The script resolves a relative DIR from the current
@@ -25,8 +30,6 @@
 #
 set -euo pipefail
 
-use_window=0
-[[ ${TERM_RUN_MODE:-} == window ]] && use_window=1
 name=""
 cwd=""
 cmd=()
@@ -37,13 +40,12 @@ die() {
 }
 
 usage() {
-    die "usage: $(basename "$0") [--window] [--name NAME] [--cwd DIR] [--] CMD [ARGS...]"
+    die "usage: $(basename "$0") [--name NAME] [--cwd DIR] [--] CMD [ARGS...]"
 }
 
 parse_args() {
     while (($#)); do
         case "$1" in
-            --window) use_window=1; shift ;;
             --name) name="${2:?--name needs a value}"; shift 2 ;;
             --name=*) name="${1#*=}"; shift ;;
             --cwd) cwd="${2:?--cwd needs a value}"; shift 2 ;;
@@ -73,7 +75,6 @@ run_zellij_terminal() {
         -u ZELLIJ_SESSION_ID \
         -u ZELLIJ_PANE_ID \
         -u ZELLIJ_DESKTOP_TERMINAL \
-        TERM_RUN_MODE=window \
         zellij terminal --working-directory "$cwd" -e "${cmd[@]}" &>/dev/null
 }
 
@@ -92,12 +93,18 @@ run_direct() {
     return "$status"
 }
 
+has_display() {
+    [[ -n ${WAYLAND_DISPLAY:-${DISPLAY:-}} ]]
+}
+
 main() {
     parse_args "$@"
 
-    if [[ -n ${ZELLIJ:-} && $use_window -eq 0 ]]; then
+    if [[ ${TERM_PROGRAM:-} == zellij ]] && has_display; then
+        run_zellij_terminal
+    elif [[ -n ${ZELLIJ:-} ]]; then
         run_zellij
-    elif command -v zellij >/dev/null 2>&1 && [[ -n ${WAYLAND_DISPLAY:-${DISPLAY:-}} ]]; then
+    elif command -v zellij >/dev/null 2>&1 && has_display; then
         run_zellij_terminal
     elif [[ -n ${TERMINAL:-} ]]; then
         run_terminal
