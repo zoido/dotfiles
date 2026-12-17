@@ -49,7 +49,7 @@ if [ ! -s "$thumb" ]; then
 fi
 
 if [ -s "$thumb" ] && [ $((height - lines)) -gt 0 ]; then
-	kitten icat --clear --stdin no --transfer-mode memory \
+	kitten icat --clear --stdin no --transfer-mode stream \
 		--place "${width}x$((height - lines))@${x}x$((y + lines))" \
 		"$thumb" </dev/null >/dev/tty
 fi
