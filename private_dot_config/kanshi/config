@@ -1,0 +1,2 @@
+# Display profiles for this computer. ~/.sh/fsel-display switches between primary, secondary, and both.
+include ~/.config/kanshi/local

@@ -1,0 +1,25 @@
+# Kanshi display profiles for this computer.
+# chezmoi creates this file once and does not overwrite it.
+# ~/.sh/fsel-display switches between the profiles primary, secondary, and both.
+# To see the output names, run `niri msg outputs`.
+
+output eDP-1 alias $primary
+
+profile primary {
+    output $primary enable
+    output * disable
+}
+
+profile both {
+    output $primary enable
+    output * enable
+}
+
+profile secondary {
+    output $primary disable
+    output * enable
+}
+
+profile {
+    output $primary enable
+}

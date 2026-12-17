@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Switches the display mode (primary only, secondary only, or both) directly or via fsel.
+
+set -euo pipefail
+
+declare -A labels=(
+    [primary]="Primary only"
+    [secondary]="Secondary only"
+    [both]="Both"
+)
+modes=(primary secondary both)
+
+if ! status=$(kanshictl status 2>&1); then
+    notify-send "Display" "kanshi is not running."
+    exit 1
+fi
+current=$(sed -n 's/^Current profile: //p' <<<"$status")
+
+mode=${1:-}
+mode=${mode#"${mode%%[![:space:]]*}"}
+mode=${mode%"${mode##*[![:space:]]}"}
+
+if [[ -z $mode || -z ${labels[$mode]:-} ]]; then
+    mode=$(
+        for name in "${modes[@]}"; do
+            label=${labels[$name]}
+            if [[ $name == "$current" ]]; then
+                label+=" (active)"
+            fi
+            printf '%s\t%s\n' "$name" "$label"
+        done | fsel --dmenu --only-match --delimiter=$'\t' --with-nth=2 --match-nth=2 --accept-nth=1
+    ) || exit 0
+fi
+
+[[ -n $mode ]] || exit 0
+
+if ! err=$(kanshictl switch "$mode" 2>&1); then
+    notify-send "Display" "Cannot switch to $mode: $err"
+    exit 1
+fi
