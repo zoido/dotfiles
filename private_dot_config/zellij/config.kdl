@@ -520,7 +520,7 @@ terminal {
     font_size 16
     opacity 0.85
     window_decorations false
-    // Match the default padding of Ghostty.
+    // Keep a small padding around the text.
     padding 2
     // Open new windows at the initial size instead of the last closed size.
     startup_mode "windowed"

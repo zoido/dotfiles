@@ -35,7 +35,6 @@ packages:
   - fx # Interactive JSON viewer.
   - fzf
   - gdu # 'du' alternative.
-  - ghostty
   - git-delta # Syntax-highlighting pager for diffs.
   - github-cli
   - git-spice-bin # Stacked git branches.
@@ -62,7 +61,7 @@ packages:
   - jq
   - k9s
   - kanshi # Dynamix output configuration with wayland.
-  - kitty # Provides 'kitten icat' to show images in the terminal.
+  - kitty # Terminal for launcher popups. Also provides 'kitten icat' to show images.
   - kiwix-desktop # Offline reader for Wikipedia and other web content.
   - kiwix-tools # Command-line tools for Kiwix, for example 'kiwix-serve'.
   - kubectl
