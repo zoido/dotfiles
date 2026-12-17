@@ -492,6 +492,7 @@ show_release_notes false
 //   - one or more bar names, eg. "tab-bar" "status-bar"
 //
 // bars_hidden_on_start "none"
+bars_hidden_on_start "all"
 
 // Whether to briefly show what was hidden and how to show it again when bars are hidden
 // default is true
@@ -500,11 +501,33 @@ show_release_notes false
 // Whether to show the current mode's keys in a corner while the bar that would show them is hidden
 // default is true
 // mode_hints_when_bars_hidden false
-keybinds preset="unlock-first"
+keybinds preset="unlock-first" {
+    normal {
+        bind "Alt u" {
+            DumpScreen "/tmp/zellij-screen-dump";
+            Run "env" "XURLS_FILE=/tmp/zellij-screen-dump" "tv" "xurls" {
+                floating true
+                move_to_focused_tab true
+                close_on_exit true
+            };
+            SwitchToMode "locked";
+        }
+    }
+}
 theme "catppuccin-macchiato"
 terminal {
     font "JetBrainsMono Nerd Font"
     font_size 16
-    opacity 0.9
+    opacity 0.85
     window_decorations false
+    // Match the default padding of Ghostty.
+    padding 2
+    // Open new windows at the initial size instead of the last closed size.
+    startup_mode "windowed"
+    // Minimal size where I can move helix cursor to char 80 without scroll.
+    initial_columns 92
+    initial_rows 30
+    // Espanso pastes expansions with Shift+Insert.
+    paste_keys "Ctrl Shift v" "Shift Insert"
+    reuse_session_windows false
 }

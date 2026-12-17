@@ -1,0 +1,9 @@
+[Unit]
+Description=Zellij terminal desktop app
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/zellij terminal --background
+Restart=on-failure

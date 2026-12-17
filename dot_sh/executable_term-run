@@ -2,21 +2,27 @@
 #
 # term-run
 #
-# Runs a command in a new terminal window. The script picks the window type
+# Runs a command in a new Zellij window or pane. The script picks the target
 # from the environment:
 #
-#   - Inside zellij, it opens a new pane with `zellij run`.
-#   - Inside Ghostty, it opens a new Ghostty window.
-#   - If $TERMINAL is set, it opens a new window of that terminal.
-#   - In all other cases, it runs the command in the current terminal and
-#     waits for Enter when the command fails.
+#   - If the command runs in the Zellij desktop app ($TERM_PROGRAM is zellij)
+#     and a graphical session exists, the script opens a new Zellij terminal
+#     window. The window manager places the window.
+#   - If the command runs in a Zellij session in another terminal or on a
+#     console, the script opens a new pane with `zellij run`.
+#   - If the command runs outside Zellij, the script runs it in the current
+#     terminal. If the command fails, the script waits for Enter.
+#
+# A pane gets $TERM_PROGRAM and $WAYLAND_DISPLAY from the process that started
+# its session, not from the terminal that you attach from. If you start a
+# session in the desktop app and attach to it from a console, the script
+# opens windows on the desktop.
 #
 # The pane or window closes when the command exits.
 #
 # Usage: term-run [--name NAME] [--cwd DIR] [--] CMD [ARGS...]
 #
-#   --name NAME  Title of the pane or window. $TERMINAL and direct mode
-#                ignore it.
+#   --name NAME  Title of the pane. Only Zellij panes use it.
 #   --cwd DIR    Working directory of the command. The default is the current
 #                directory. The script resolves a relative DIR from the current
 #                directory.
@@ -61,16 +67,14 @@ run_zellij() {
     zellij "${args[@]}" -- "${cmd[@]}" >/dev/null
 }
 
-run_ghostty() {
-    local args=(+new-window --working-directory="$cwd")
-    [[ -n $name ]] && args+=(--title="$name")
-    args+=(-e "${cmd[@]}")
-    ghostty "${args[@]}" &>/dev/null
-}
-
-run_terminal() {
-    cd "$cwd"
-    setsid -f "$TERMINAL" -e "${cmd[@]}" &>/dev/null
+run_zellij_terminal() {
+    setsid -f env \
+        -u ZELLIJ \
+        -u ZELLIJ_SESSION_NAME \
+        -u ZELLIJ_SESSION_ID \
+        -u ZELLIJ_PANE_ID \
+        -u ZELLIJ_DESKTOP_TERMINAL \
+        zellij terminal --working-directory "$cwd" -e "${cmd[@]}" &>/dev/null
 }
 
 run_direct() {
@@ -83,17 +87,19 @@ run_direct() {
     return "$status"
 }
 
+has_display() {
+    [[ -n ${WAYLAND_DISPLAY:-${DISPLAY:-}} ]]
+}
+
 main() {
     parse_args "$@"
 
-    if [[ -n ${ZELLIJ:-} ]]; then
-        run_zellij
-    elif [[ ${TERM_PROGRAM:-} == ghostty ]]; then
-        run_ghostty
-    elif [[ -n ${TERMINAL:-} ]]; then
-        run_terminal
-    else
+    if [[ -z ${ZELLIJ:-} ]]; then
         run_direct
+    elif [[ ${TERM_PROGRAM:-} == zellij ]] && has_display; then
+        run_zellij_terminal
+    else
+        run_zellij
     fi
 }
 

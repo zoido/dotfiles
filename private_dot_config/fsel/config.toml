@@ -1,4 +1,4 @@
-terminal_launcher = "ghostty +new-window -e"
+terminal_launcher = "zellij terminal -e"
 selection_marker = "▌"
 show_input_count = false
 show_panel_titles = false
