@@ -17,7 +17,6 @@ packages:
   - chafa # Image-to-text converter, optional dependency of Offpunk.
   - codebook-lsp # Spellchecker LSP.
   - curl # Optional dependency of Offpunk for HTTP requests.
-  - diffnav
   - difftastic # Syntax-aware diff.
   - dive # Explore Docker image layers.
   - djvulibre # DjVu support for Atril.
@@ -40,7 +39,6 @@ packages:
   - git-delta # Syntax-highlighting pager for diffs.
   - github-cli
   - git-spice-bin # Stacked git branches.
-  - gitu # Magit-like git TUI.
   - go
   - golangci-lint
   - golangci-lint-langserver-bin

@@ -13,6 +13,9 @@ abbr -a gswd 'git switch (git_develop_branch)'
 abbr -a ggc 'tv git-log --inline'
 abbr -a dz --command git -- --color-moved=dimmed-zebra
 abbr -a ggl 'git log -1 --format=%s\n\n%b'
+abbr -a ft 'delta tui'
+abbr -a gt 'git tui'
+
 # Add
 abbr -a ga 'git add'
 abbr -a gaa 'git add --all'
@@ -65,8 +68,6 @@ abbr -a gdswz 'git diff --staged --word-diff --color-moved=dimmed-zebra'
 abbr -a gdwz 'git diff --word-diff --color-moved=dimmed-zebra'
 abbr -a gdupz 'git diff @{upstream} --color-moved=dimmed-zebra'
 abbr -a gdpz 'git diff (gBP) --color-moved=dimmed-zebra'
-
-abbr -a dn --position anywhere --set-cursor "% | diffnav"
 
 # Fetch
 abbr -a gf 'git fetch'

@@ -1,6 +1,5 @@
 [include]
 	path = ~/.config/delta/themes/catppuccin.gitconfig
-	path = ~/.config/delta/themes/diffnav.gitconfig
 
 [user]
 	email = zoido@users.noreply.github.com
@@ -24,6 +23,7 @@
     dl = -c diff.external=difft log -p --ext-diff
     ds = -c diff.external=difft show --ext-diff
     dft = -c diff.external=difft diff
+    tui = "!cd \"${GIT_PREFIX:-.}\" && delta tui"
 
 [spice "submit"]
     publish = false
@@ -85,27 +85,10 @@
 
 [delta]
     navigate = true
-	features = catppuccin-macchiato diffnav-macchiato{{ if lookPath "ov" }} ov{{ end }}
+	features = catppuccin-macchiato
     line-numbers = true
+    start-folded = auto
     tabs = 4
-
-{{ if lookPath "ov" -}}
-{{- $ovDiff := `--section-delimiter '^(commit|\\s*[\\x{f459}\\x{eadf}\\x{f457}]|\\s*renamed:|added:|removed:|Δ)' --section-header --section-header-num 3 --section-start -1 --pattern '•'` }}
-[delta "ov"]
-    pager = ov -F --section-start -1
-
-[delta "ov-diff"]
-    pager = ov -F {{ $ovDiff }}
-
-[delta "ov-diff-hold"]
-    pager = ov {{ $ovDiff }}
-
-[delta "ov-log"]
-    pager = ov -F --section-delimiter '^commit' --section-start -1 --section-header-num 3 --memory-limit 100
-
-[delta "ov-show"]
-    pager = ov -F --header 3 --section-start -1
-{{- end }}
 
 [diff]
     algorithm = histogram
@@ -145,11 +128,9 @@
 
 
 [pager]
-{{- if lookPath "ov" }}
-    diff = DELTA_FEATURES=+ov-diff delta
-    log = DELTA_FEATURES=+ov-log delta
-    show = DELTA_FEATURES=+ov-show delta
-{{- end }}
+    diff = delta tui
+    log = delta tui --quit-if-one-screen
+    show = delta tui
 
 [pull]
     rebase = true

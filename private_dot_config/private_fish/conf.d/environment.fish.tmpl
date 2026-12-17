@@ -22,7 +22,6 @@ if command -q ov
     set -gx PAGER 'ov -F'
     set -gx MANPAGER "ov -F --section-delimiter '^[^\s]' --section-header"
     set -gx BAT_PAGER 'ov -F -H3'
-    set -gx DELTA_PAGER 'ov -F'
     set -gx PSQL_PAGER 'ov -F -C -d "|" -H1 --column-rainbow --align'
 end
 
