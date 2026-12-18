@@ -403,6 +403,16 @@ scroll_mode_sync false
 // An empty context_menu block opens no menu but keeps this on
 // default is true
 // context_menu_enabled false
+context_menu {
+    pane {
+        item "Open in new window" after="Make floating" {
+            Run "bash" "-c" "~/.sh/zellij-session-window" {
+                floating true
+                close_on_exit true
+            };
+        }
+    }
+}
 
 // Whether triple-clicking inside command output marked by the shell (OSC 133) selects
 // the command and its output instead of the logical line
@@ -505,6 +515,14 @@ bars_hidden_on_start "all"
 keybinds preset="unlock-first" {
     shared {
         bind "Alt /" { ToggleBars; }
+        // Opens this session in a new window. Press Ctrl g, t, b there to move
+        // the focused pane to its own tab in that window.
+        bind "Alt Shift \\" "Alt |" "Alt Shift |" {
+            Run "bash" "-c" "~/.sh/zellij-session-window" {
+                floating true
+                close_on_exit true
+            };
+        }
     }
     normal {
         bind "Alt u" {

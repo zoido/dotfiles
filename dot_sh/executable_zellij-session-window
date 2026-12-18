@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#
+# zellij-session-window
+#
+# Opens the current Zellij session in a new Zellij terminal window. Both
+# windows stay attached to the same session, and each window can show a
+# different tab.
+#
+# The script opens the window with --create. Without it, the desktop app only
+# focuses the window that already shows the session. With --create, the app
+# skips that check and attaches a new window to the running session.
+#
+# Usage: zellij-session-window
+#
+set -euo pipefail
+
+session=${ZELLIJ_SESSION_NAME:-}
+if [[ -z $session ]]; then
+    echo "$(basename "$0"): not running in a Zellij session" >&2
+    exit 1
+fi
+
+setsid -f env \
+    -u ZELLIJ \
+    -u ZELLIJ_SESSION_NAME \
+    -u ZELLIJ_SESSION_ID \
+    -u ZELLIJ_PANE_ID \
+    -u ZELLIJ_DESKTOP_TERMINAL \
+    zellij terminal --create "$session" &>/dev/null
