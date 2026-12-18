@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+#
+# term-task
+#
+# Runs a command as a task in a Zellij session in the background. No window
+# opens. To see the tasks, attach to the session.
+#
+# The script works like this:
+#
+#   - If the session exited, the script deletes it. The old task panes do not
+#     come back.
+#   - If the session does not exist, the script creates it in the background.
+#   - The script adds the command as a stacked pane to the session.
+#
+# Zellij watches each task pane and sends a notification when the command
+# finishes. If the command succeeds, the pane closes. If the command fails,
+# the pane stays open until you press Enter.
+#
+# Usage: term-task --session NAME [--name NAME] [--cwd DIR] [--] CMD [ARGS...]
+#
+#   --session NAME  Name of the Zellij session that runs the task.
+#   --name NAME     Title of the task pane.
+#   --cwd DIR       Working directory of the command. The default is the
+#                   current directory.
+#
+# Dependencies: zellij, jq
+#
+set -euo pipefail
+
+# Keeps the pane open if the command fails.
+# shellcheck disable=SC2016
+readonly wrapper='"$@" || { s=$?; read -rp "Failed with exit code $s. Press Enter to close..."; exit $s; }'
+
+session=""
+name=""
+cwd=""
+cmd=()
+
+die() {
+    echo "$(basename "$0"): $*" >&2
+    exit 1
+}
+
+usage() {
+    die "usage: $(basename "$0") --session NAME [--name NAME] [--cwd DIR] [--] CMD [ARGS...]"
+}
+
+parse_args() {
+    while (($#)); do
+        case "$1" in
+            --session) session="${2:?--session needs a value}"; shift 2 ;;
+            --session=*) session="${1#*=}"; shift ;;
+            --name) name="${2:?--name needs a value}"; shift 2 ;;
+            --name=*) name="${1#*=}"; shift ;;
+            --cwd) cwd="${2:?--cwd needs a value}"; shift 2 ;;
+            --cwd=*) cwd="${1#*=}"; shift ;;
+            --) shift; break ;;
+            -*) die "unknown flag: $1" ;;
+            *) break ;;
+        esac
+    done
+
+    [[ -n $session ]] || usage
+    (($#)) || usage
+    cmd=("$@")
+    local dir=${cwd:-.}
+    cwd=$(cd -- "$dir" && pwd) || die "cannot change to directory: $dir"
+}
+
+zj() {
+    zellij --session "$session" "$@"
+}
+
+# Prints the pane list of the session as JSON.
+panes() {
+    zj action list-panes --json
+}
+
+# Creates the session in the background if it does not run. Zellij refuses
+# to delete a session that runs, so only an exited session is deleted.
+ensure_session() {
+    zellij delete-session "$session" &>/dev/null || true
+    if zellij attach -b -c "$session" &>/dev/null; then
+        wait_for_panes
+    fi
+}
+
+# Waits until a new session lists its panes. Zellij creates them after
+# `attach -b` returns.
+wait_for_panes() {
+    for _ in {1..50}; do
+        [[ -n $(anchor_pane) ]] && return 0
+        sleep 0.1
+    done
+    die "session did not start: $session"
+}
+
+# Prints the ID of the first terminal pane. Zellij needs a pane to place the
+# new pane next to, because no client is attached to the session.
+anchor_pane() {
+    panes | jq -r 'first(.[] | select(.is_plugin | not) | .id) // empty'
+}
+
+run_task() {
+    local anchor
+    anchor=$(anchor_pane)
+    [[ -n $anchor ]] || die "no terminal pane in session: $session"
+
+    local args=(run --near-current-pane --stacked --notify -c --cwd "$cwd")
+    [[ -n $name ]] && args+=(--name "$name")
+    ZELLIJ_PANE_ID=$anchor zj "${args[@]}" -- bash -c "$wrapper" _ "${cmd[@]}" >/dev/null
+}
+
+main() {
+    parse_args "$@"
+    ensure_session
+    run_task
+}
+
+main "$@"
