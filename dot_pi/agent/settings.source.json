@@ -4,7 +4,8 @@
     "git:github.com/otahontas/pi-coding-agent-catppuccin",
     "npm:@pi-lab/input-history@1.0.5",
     "npm:@juicesharp/rpiv-ask-user-question@2.16.0",
-    "npm:pi-memory@0.4.2"
+    "npm:pi-memory@0.4.2",
+    "npm:@pi-spice/thinking-preview@0.2.0"
   ],
   "lastChangelogVersion": "999.999.999",
   "editorPaddingX": 1,
