@@ -1,0 +1,12 @@
+#!/bin/bash
+
+set -e
+
+{{- if lookPath "wt" }}
+
+# Re-run when worktrunk changes: {{ output "wt" "--version" | trim }}
+wt config plugins pi install --yes
+{{- else }}
+
+echo "wt not found, skipping the worktrunk Pi extension" >&2
+{{- end }}
