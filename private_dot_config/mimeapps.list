@@ -1,4 +1,5 @@
 [Default Applications]
+application/xhtml+xml=waterfox.desktop
 image/avif=imv.desktop
 image/bmp=imv.desktop
 image/gif=imv.desktop
@@ -16,6 +17,7 @@ image/webp=imv.desktop
 image/x-bmp=imv.desktop
 image/x-farbfeld=imv.desktop
 image/x-png=imv.desktop
+text/html=waterfox.desktop
 video/3gp=mpv.desktop
 video/3gpp=mpv.desktop
 video/3gpp2=mpv.desktop
@@ -55,3 +57,7 @@ video/x-ogm=mpv.desktop
 video/x-ogm+ogg=mpv.desktop
 video/x-theora=mpv.desktop
 video/x-theora+ogg=mpv.desktop
+x-scheme-handler/about=waterfox.desktop
+x-scheme-handler/http=waterfox.desktop
+x-scheme-handler/https=waterfox.desktop
+x-scheme-handler/unknown=waterfox.desktop
