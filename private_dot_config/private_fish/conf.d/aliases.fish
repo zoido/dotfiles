@@ -29,9 +29,6 @@ abbr -a BBA --position anywhere --set-cursor "%  &| bat -A"
 abbr -a O --position anywhere --set-cursor "% | ov"
 abbr -a OO --position anywhere --set-cursor "%  &| ov"
 
-# Report the exit status of the command to the terminal (OSC 7501).
-abbr -a N --position anywhere '; notify_exit'
-
 # Kubernetes
 abbr -a kube kubectl
 abbr -a k kubectl

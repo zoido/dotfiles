@@ -505,14 +505,7 @@ mode_hints_when_bars_hidden false
 
 keybinds preset="unlock-first" {
     shared {
-        // Open a new window in the folder of the focused pane.
-        bind "Ctrl Shift n" {
-            Run "sh" "-c" "zellij terminal --working-directory \"$PWD\"" {
-                floating true
-                close_on_exit true
-            };
-        }
-        bind "Alt /" { ToggleBars "status-bar"; }
+        bind "Alt /" { ToggleBars; }
     }
     normal {
         bind "Alt u" {
