@@ -9,6 +9,8 @@ fi
 
 export DISABLE_TELEMETRY=1
 
+: "${CHEZMOI_SOURCE_DIR:?is not set; run this script through chezmoi}"
+
 rm -rf ~/.agents/skills ~/.agents/.skill-lock.json
 
 skills_add() {
@@ -19,8 +21,6 @@ skills_add() {
 skills_add {{ .repo }}@{{ .commit }} --skill {{ .skill }}
 {{ end -}}
 
-{{ $sourceDir := .chezmoi.sourceDir }}
-
 {{ range .packages.skills.local -}}
-skills_add {{ $sourceDir }}/dot_agents/skills --skill {{ . }}
+skills_add "$CHEZMOI_SOURCE_DIR/dot_agents/skills" --skill {{ . }}
 {{ end -}}
