@@ -12,7 +12,7 @@ extensions: builtin:codemode, builtin:llama.cpp
 skills: change-scope, code-review, go-code-guidelines
 inject-skills: code-review
 tools: read, grep, find, ls, bash, codemode
-deny-tools: edit, write, ask_user_question
+deny-tools: edit, write, ask_user_question, grill_deck
 system-prompt: replace
 context-warn-threshold: 80%
 timeout: 900

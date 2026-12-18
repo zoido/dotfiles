@@ -11,7 +11,7 @@ spawning: false
 extensions: builtin:codemode, builtin:llama.cpp
 skills: go-code-guidelines
 tools: read, grep, find, ls, bash, codemode
-deny-tools: edit, write, ask_user_question
+deny-tools: edit, write, ask_user_question, grill_deck
 system-prompt: replace
 context-warn-threshold: 80%
 timeout: 900

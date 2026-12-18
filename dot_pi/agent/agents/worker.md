@@ -12,7 +12,7 @@ spawning: false
 extensions: builtin:codemode, builtin:llama.cpp
 skills: all
 tools: read, grep, find, ls, bash, edit, write, codemode, caller_ping
-deny-tools: ask_user_question
+deny-tools: ask_user_question, grill_deck
 system-prompt: append
 context-warn-threshold: 80%
 timeout: 1800

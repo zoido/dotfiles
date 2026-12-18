@@ -5,6 +5,7 @@
     "git:github.com/edxeth/pi-subagents@cf6dbf41c17986f3882e6804a68e8fb8282d25e6",
     "npm:@pi-lab/input-history@1.0.5",
     "npm:@juicesharp/rpiv-ask-user-question@2.16.0",
+    "npm:@evreke/pi-grill-deck@1.6.0",
     "npm:pi-memory@0.4.2",
     "npm:@pi-spice/thinking-preview@0.2.0"
   ],

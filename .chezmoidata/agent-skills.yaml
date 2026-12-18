@@ -29,12 +29,6 @@ packages:
         skill: humanizer
         commit: b48c832f0f809c1b5658edbb838c2521b72f2413 # v4.0.0
       - repo: mattpocock/skills
-        skill: grill-me
-        commit: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd # main (2026-12-09)
-      - repo: mattpocock/skills
-        skill: grilling
-        commit: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd # main (2026-12-09)
-      - repo: mattpocock/skills
         skill: handoff
         commit: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd # main (2026-12-09)
       - repo: mattpocock/skills
