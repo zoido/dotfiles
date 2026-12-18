@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+#
+# pi-zellij
+#
+# Starts interactive pi runs inside a short-lived Zellij session so tools such
+# as tuicr can open panes inside the jai sandbox. Runs non-interactive commands
+# directly without Zellij.
+#
+# Usage: pi-zellij CMD [ARGS...]
+#
+set -euo pipefail
+
+cmd="$1"
+shift
+
+should_wrap() {
+    case "$cmd" in
+        pi|*/pi) ;;
+        *) return 1 ;;
+    esac
+
+    [[ -z ${ZELLIJ:-} ]] || return 1
+    [[ -t 0 && -t 1 ]] || return 1
+    command -v zellij >/dev/null 2>&1 || return 1
+
+    local arg
+    for arg in "$@"; do
+        case "$arg" in
+            -p|--print|-h|--help|-v|--version) return 1 ;;
+        esac
+    done
+
+    return 0
+}
+
+kdl_string() {
+    local s="$1"
+    s="${s//\\/\\\\}"
+    s="${s//\"/\\\"}"
+    s="${s//$'\n'/\\n}"
+    s="${s//$'\r'/\\r}"
+    s="${s//$'\t'/\\t}"
+    printf '"%s"' "$s"
+}
+
+build_layout() {
+    local cmd_kdl args_kdl="" arg
+    cmd_kdl=$(kdl_string "$cmd")
+
+    if (($# > 0)); then
+        args_kdl=" args"
+        for arg in "$@"; do
+            args_kdl+=" $(kdl_string "$arg")"
+        done
+        args_kdl+=";"
+    fi
+
+    printf 'layout { pane command=%s {%s close_on_exit true; }; }\n' "$cmd_kdl" "$args_kdl"
+}
+
+if should_wrap "$@"; then
+    session="pi-$(date +%s)-$$"
+    layout=$(build_layout "$@")
+    exec zellij \
+        --layout-string "$layout" \
+        options \
+        --session-name "$session" \
+        --on-force-close quit \
+        --on-quit quit \
+        --session-serialization false \
+        --disable-session-metadata true \
+        --host-notification-protocol osc99
+fi
+
+exec "$cmd" "$@"

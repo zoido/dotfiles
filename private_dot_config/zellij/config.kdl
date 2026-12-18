@@ -466,6 +466,7 @@ context_menu {
 //   - "never" (never prompt or descend; do it manually)
 //
 // nested_session_handling "ask"
+nested_session_handling "fullscreen"
 
 // Which escape sequence desktop notifications coming from panes are
 // forwarded to the host terminal with.
