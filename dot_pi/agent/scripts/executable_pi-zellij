@@ -45,24 +45,23 @@ kdl_string() {
 }
 
 build_layout() {
-    local cmd_kdl args_kdl="" arg
-    cmd_kdl=$(kdl_string "$cmd")
+    local args_kdl="" arg
 
-    if (($# > 0)); then
-        args_kdl=" args"
-        for arg in "$@"; do
-            args_kdl+=" $(kdl_string "$arg")"
-        done
-        args_kdl+=";"
-    fi
+    # Start pi through env, so that the pi pane does not get BUN_BE_BUN.
+    for arg in -u BUN_BE_BUN "$cmd" "$@"; do
+        args_kdl+=" $(kdl_string "$arg")"
+    done
 
-    printf 'layout { pane command=%s {%s close_on_exit true; }; }\n' "$cmd_kdl" "$args_kdl"
+    printf 'layout { pane command="env" { args%s; close_on_exit true; }; }\n' "$args_kdl"
 }
 
 if should_wrap "$@"; then
     session="pi-$(date +%s)-$$"
     layout=$(build_layout "$@")
-    exec zellij \
+    # pi-subagents starts its Zellij panes with the pi binary as a Bun runtime.
+    # The compiled pi binary acts as Bun only when BUN_BE_BUN is set, so the
+    # Zellij server needs it. build_layout removes it again for pi itself.
+    BUN_BE_BUN=1 exec zellij \
         --layout-string "$layout" \
         options \
         --session-name "$session" \

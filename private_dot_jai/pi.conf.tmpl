@@ -15,7 +15,13 @@ rdir {{ .chezmoi.sourceDir }}/dot_pi/agent/
 rdir .config/tuicr
 rdir .config/zellij
 dir! .local/share/tuicr
+unsetenv CMUX*
+unsetenv HERDR*
+unsetenv REX*
+unsetenv TMUX*
+unsetenv WEZTERM*
 unsetenv ZELLIJ*
+setenv PI_SUBAGENT_MUX=zellij
 
 command source "${JAI_SCRIPT:-/dev/null}"; exec "$HOME/.pi/agent/scripts/pi-zellij" "$0" "$@"
 
