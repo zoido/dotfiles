@@ -24,7 +24,7 @@ packages:
   - docker-buildx
   - duf # 'df' alternative.
   - easy-conflict # Merge conflict TUI.
-  - espanso-wayland-bin
+  - espanso-wayland
   - eza # 'ls' alternative.
   - fd # 'find' alternative.
   - ffmpegthumbnailer # Video thumbnails for lf previews.
@@ -116,6 +116,7 @@ packages:
   - shellcheck # Shell script linter.
   - skaffold
   - slides # Terminal presentation tool.
+  - solaar # Manager for Logitech wireless devices.
   - soteria-git # Polkit authentication agent.
   - step-cli
   - swaybg # Wayland wallpaper.
