@@ -501,6 +501,8 @@ bars_hidden_on_start "all"
 // Whether to show the current mode's keys in a corner while the bar that would show them is hidden
 // default is true
 // mode_hints_when_bars_hidden false
+mode_hints_when_bars_hidden false
+
 keybinds preset="unlock-first" {
     shared {
         // Open a new window in the folder of the focused pane.
@@ -510,6 +512,7 @@ keybinds preset="unlock-first" {
                 close_on_exit true
             };
         }
+        bind "Alt /" { ToggleBars "status-bar"; }
     }
     normal {
         bind "Alt u" {
