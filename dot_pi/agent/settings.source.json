@@ -28,6 +28,7 @@
   "treeFilterMode": "no-tools",
   "hideThinkingBlock": false,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-memory@0.4.2\",\"scope\":\"user\"}": "0.4.2"
+    "{\"source\":\"npm:pi-memory@0.4.2\",\"scope\":\"user\"}": "0.4.2",
+    "{\"source\":\"npm:@pi-spice/thinking-preview@0.2.0\",\"scope\":\"user\"}": "0.2.0"
   }
 }

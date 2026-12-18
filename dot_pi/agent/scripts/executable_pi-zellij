@@ -4,7 +4,7 @@
 #
 # Starts interactive pi runs inside a short-lived Zellij session so tools such
 # as tuicr can open panes inside the jai sandbox. Runs non-interactive commands
-# directly without Zellij.
+# directly without Zellij. Set PI_NO_ZELLIJ to a non-empty value to skip Zellij.
 #
 # Usage: pi-zellij CMD [ARGS...]
 #
@@ -19,6 +19,7 @@ should_wrap() {
         *) return 1 ;;
     esac
 
+    [[ -z ${PI_NO_ZELLIJ:-} ]] || return 1
     [[ -z ${ZELLIJ:-} ]] || return 1
     [[ -t 0 && -t 1 ]] || return 1
     command -v zellij >/dev/null 2>&1 || return 1
