@@ -53,6 +53,9 @@ packages:
   - htop
   - hx-lsp # Snippets LSP for Helix.
   - hyperfine # Command-line benchmarking.
+  - hypridle # Wayland idle manager.
+  - hyprlock # Wayland lock screen with fingerprint support.
+  - hyprpaper # Wayland wallpaper.
   - imv # Image viewer for Wayland.
   - jai # Lightweight sandbox for AI agents.
   - jedi-language-server # Python autocompletion LSP.
@@ -119,9 +122,6 @@ packages:
   - solaar # Manager for Logitech wireless devices.
   - soteria-git # Polkit authentication agent.
   - step-cli
-  - swaybg # Wayland wallpaper.
-  - swayidle # Wayland idle manager.
-  - swaylock # Wayland lock screen.
   - swayosd # On-screen display for volume and brightness keys.
   - syncthing # Continuous file sync between devices.
   - systemd-lsp

@@ -275,7 +275,7 @@ binds {
     // moving the mouse or pressing any other key.
     // Mod+Shift+P { power-off-monitors; }
     //
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
 
     Mod+Shift+T { spawn "obsidian" "daily" "paneType=window"; }
     Mod+E hotkey-overlay-title="File Manager: lf" { spawn "zellij" "terminal" "-e" "lf"; }

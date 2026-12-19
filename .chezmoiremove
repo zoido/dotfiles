@@ -1,0 +1,4 @@
+.config/systemd/user/niri.service.wants/swaybg.service
+.config/systemd/user/niri.service.wants/swayidle.service
+.config/systemd/user/swaybg.service
+.config/systemd/user/swayidle.service
