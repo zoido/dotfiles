@@ -73,6 +73,13 @@ window-rule {
     default-window-height { fixed 520; }
 }
 
+// Let kitty size otter-launcher in cells, so that the list shows exactly 5 items.
+window-rule {
+    match app-id=r#"^dev\.zoid\.launcher\.otter$"#
+    default-column-width {}
+    default-window-height {}
+}
+
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {

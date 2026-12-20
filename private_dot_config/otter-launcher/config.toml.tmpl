@@ -8,6 +8,10 @@ external_editor = "hx"
 
 [interface]
 padding = [1, 2, 1, 2]
+prompt_sign = "     "
+separator_label = ""
+list_prefix = "   "
+selection_prefix = " ▌ "
 suggestion_mode = "list"
 suggestion_position = "bottom"
 
@@ -17,16 +21,27 @@ load=$(awk 'NR == 1 {print $1"%"}' /proc/loadavg)
 mem=$(free -h | awk 'NR == 2 {print $3}' | sed 's/Gi/0G/')
 now=$(date '+%a %Y-%m-%d %H:%M')
 
-left="$USER@$HOSTNAME"
-left="> $left"
-right="> $load  > $mem"
+left="   >  $USER@$HOSTNAME"
+right1=">  $now"
+right2=">  $load  >  $mem"
 
-gap=$(( COLUMNS - ${#left} - ${#right} ))
-(( gap < 0 )) && gap=0
+cols=$(( COLUMNS - 18 ))
 
-printf '\x1b[34;1m> \x1b[0m%s@%s%*s\x1b[31;1m> \x1b[0m%s  \x1b[33;1m> \x1b[0m%s' "$USER" "$HOSTNAME" "$gap" '' "$load" "$mem"
-echo
-printf '\x1b[32;1m> \x1b[0m%s' "$now")"""
+gap1=$(( cols - ${#left} - ${#right1} ))
+(( gap1 < 0 )) && gap1=0
+
+gap2=$(( cols - ${#right2} ))
+(( gap2 < 0 )) && gap2=0
+
+printf '\x1b[34;1m   {{ if .laptop }}{{ else }}{{ end }}  \x1b[0m%s@%s%*s\x1b[32;1m  \x1b[0m%s\n' "$USER" "$HOSTNAME" "$gap1" '' "$now"
+printf '%*s\x1b[31;1m  \x1b[0m%s  \x1b[33;1m  \x1b[0m%s' "$gap2" '' "$load" "$mem")"""
+
+[image]
+format = "kitty"
+path = "$HOME/Pictures/tachikoma.png"
+position = "right"
+width = 20
+padding = [2, 2, 2, 0]
 
 [[modules]]
 description = "kagi search"
@@ -47,7 +62,7 @@ unbind_proc = true
 [[modules]]
 description = "browse apps with fsel"
 prefix = "app"
-cmd = 'fsel -d -ss "{}"'
+cmd = '$HOME/.sh/niri-resize-centered 500 570; fsel -d -ss "{}"'
 with_argument = true
 
 [[modules]]
@@ -59,8 +74,20 @@ with_argument = true
 [[modules]]
 description = "power actions"
 prefix = "pwr"
-cmd = '$HOME/.sh/fsel-power "{}"'
+cmd = '$HOME/.sh/niri-resize-centered 500 570; $HOME/.sh/fsel-power "{}"'
 with_argument = true
+
+[[modules]]
+description = "audio mixer"
+prefix = "vol"
+cmd = '$HOME/.sh/niri-resize-centered 980 680; wiremix'
+{{- if .laptop }}
+
+[[modules]]
+description = "wifi settings"
+prefix = "wif"
+cmd = '$HOME/.sh/niri-resize-centered 980 680; impala'
+{{- end }}
 
 [[modules]]
 description = "add note to daily inbox"
@@ -78,7 +105,7 @@ unbind_proc = true
 [[modules]]
 description = "terminal in zoxide dir (interactive)"
 prefix = "zi"
-cmd = 'dir=$(zoxide query -l -- {} | fsel --dmenu --only-match) && zellij terminal --working-directory="$dir"'
+cmd = '$HOME/.sh/niri-resize-centered 500 570; dir=$(zoxide query -l -- {} | fsel --dmenu --only-match) && zellij terminal --working-directory="$dir"'
 with_argument = true
 
 [[modules]]

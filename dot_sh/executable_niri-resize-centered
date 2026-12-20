@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Resizes the focused floating window and keeps its center in the same place.
+# Usage: niri-resize-centered WIDTH HEIGHT
+
+set -euo pipefail
+
+if (($# != 2)); then
+    echo "Usage: niri-resize-centered WIDTH HEIGHT" >&2
+    exit 2
+fi
+
+width=$1
+height=$2
+
+read -r id old_width old_height < <(
+    niri msg -j focused-window | jq -r '"\(.id) \(.layout.window_size[0]) \(.layout.window_size[1])"'
+)
+
+niri msg action set-window-width --id "$id" "$width"
+niri msg action set-window-height --id "$id" "$height"
+
+# Niri grows a floating window from its top-left corner, so move it by half the size change.
+dx=$(((old_width - width) / 2))
+dy=$(((old_height - height) / 2))
+niri msg action move-floating-window --id "$id" -x "$(printf '%+d' "$dx")" -y "$(printf '%+d' "$dy")"
