@@ -305,6 +305,9 @@ binds {
     Mod+Semicolon cooldown-ms=1000 repeat=false hotkey-overlay-title="Emoji Picker: fsel" { spawn-sh "kitty --class=dev.zoid.launcher.emoji -e ~/.sh/fsel-emoji"; }
     Mod+T cooldown-ms=1000 repeat=false hotkey-overlay-title="Tray Menu: trayd" { spawn-sh "kitty --class=dev.zoid.launcher -e ~/.sh/fsel-tray"; }
 
+    Mod+Shift+M repeat=false { spawn-sh "wl-kbptr -o modes=tile,bisect"; }
+    Mod+Control+M repeat=false { spawn-sh "wl-kbptr -o modes=tile,bisect,click"; }
+
     Mod+Shift+O { focus-workspace "pleasure";}
     Mod+Shift+P { focus-workspace "productivity";}
 

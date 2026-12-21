@@ -151,6 +151,7 @@ packages:
   - wiremix # TUI audio mixer for PipeWire.
   - wireplumber # Session manager for PipeWire.
   - wl-clipboard # Wayland clipboard utilities, optional dependency of Offpunk.
+  - wl-kbptr # Keyboard-driven pointer control for Wayland, bound in niri.
   - worktrunk-bin
   - wtype # Wayland text input, used by Handy to paste.
   - xdg-desktop-portal-gnome # Screen sharing and screenshots for niri.
