@@ -2,6 +2,7 @@
 height = 0
 empty_module = "app"
 alternative_module = "/"
+control_module = "$"
 default_module = "app"
 cheatsheet_entry = "?"
 external_editor = "hx"
@@ -47,6 +48,14 @@ padding = [2, 2, 2, 0]
 description = "kagi search"
 prefix = "/"
 cmd = "xdg-open https://kagi.com/search?q='{}'"
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "kagi assistant"
+prefix = "kst"
+cmd = "xdg-open https://kagi.com/assistant?q='{}'"
 with_argument = true
 url_encode = true
 unbind_proc = true
@@ -124,6 +133,6 @@ unbind_proc = true
 [[modules]]
 description = "run command in terminal"
 prefix = "$"
-cmd = "$HOME/.sh/term-run -- fish -c '{}'"
+cmd = "zellij terminal -e fish -c '{}'"
 with_argument = true
 unbind_proc = true
