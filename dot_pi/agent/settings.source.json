@@ -15,12 +15,13 @@
   },
   "enableInstallTelemetry": false,
   "enabledModels": [
-    "github-copilot/claude-haiku-5.5",
-    "github-copilot/claude-opus-5.5",
-    "github-copilot/claude-sonnet-5.5"
+    "github-copilot/gemini-4-carbon",
+    "github-copilot/gemini-4-neon",
+    "github-copilot/gemini-helium",
+    "github-copilot/gpt-6.3-astra"
   ],
   "defaultProvider": "github-copilot",
-  "defaultModel": "claude-opus-5.5",
+  "defaultModel": "gemini-4-neon",
   "collapseChangelog": false,
   "defaultTools": [
     "+codemode"
@@ -30,6 +31,7 @@
   "hideThinkingBlock": false,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-memory@0.4.2\",\"scope\":\"user\"}": "0.4.2",
-    "{\"source\":\"npm:@pi-spice/thinking-preview@0.2.0\",\"scope\":\"user\"}": "0.2.0"
+    "{\"source\":\"npm:@pi-spice/thinking-preview@0.2.0\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"npm:@evreke/pi-grill-deck@1.6.0\",\"scope\":\"user\"}": "1.6.0"
   }
 }
