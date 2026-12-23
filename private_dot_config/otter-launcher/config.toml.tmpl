@@ -35,7 +35,7 @@ gap2=$(( cols - ${#right2} ))
 (( gap2 < 0 )) && gap2=0
 
 printf '\x1b[34;1m   {{ if .laptop }}{{ else }}{{ end }}  \x1b[0m%s@%s%*s\x1b[32;1m  \x1b[0m%s\n' "$USER" "$HOSTNAME" "$gap1" '' "$now"
-printf '%*s\x1b[31;1m  \x1b[0m%s  \x1b[33;1m  \x1b[0m%s' "$gap2" '' "$load" "$mem")"""
+printf '%*s\x1b[31;1m  \x1b[0m%s  \x1b[33;1m  \x1b[0m%s\n ' "$gap2" '' "$load" "$mem")"""
 
 [image]
 format = "kitty"
