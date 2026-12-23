@@ -525,6 +525,10 @@ keybinds preset="unlock-first" {
             };
         }
     }
+    locked {
+        // Keep Alt+o, Alt+i, Alt+n, and Alt+p free for Helix. They remain bound in normal mode.
+        unbind "Alt o" "Alt i" "Alt n" "Alt p"
+    }
     shared_among "normal" "locked" {
         // Scroll the focused pane without entering Scroll mode (scroll_mode_sync is false).
         bind "Alt Shift u" { HalfPageScrollDown; }
