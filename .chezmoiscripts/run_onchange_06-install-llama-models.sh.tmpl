@@ -3,3 +3,5 @@
 {{- range .packages.llama_models }}
 llama-tokenize -hf {{ . }} -p hi
 {{- end }}
+
+systemctl --user try-restart llama-server.service

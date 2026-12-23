@@ -1,4 +1,6 @@
 packages:
   llama_models:
     - google/gemma-4-12B-it-qat-q4_0-gguf:Q4_0
+    - mradermacher/gemma-4-12B-it-uncensored-heretic-GGUF:Q4_K_M
+    - llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF:Q4_K_M
     - ggml-org/Clef-Flash-GGUF:Q4_K_M
