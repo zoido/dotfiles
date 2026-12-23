@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#
+# Run pi in a strict jai sandbox with no tools, only llama.cpp, and a fresh temporary directory.
+#
+set -euo pipefail
+
+exec jai -C pi-chat pi \
+    --no-tools \
+    --no-extensions \
+    -e builtin:llama.cpp \
+    --no-mcp \
+    --no-skills \
+    --no-prompt-templates \
+    --no-themes \
+    --no-context-files \
+    --no-session \
+    --no-approve \
+    --tui-mode regular \
+    --system-prompt "You are a helpful assistant." \
+    "$@"

@@ -59,6 +59,7 @@ abbr -a pinzc 'PI_NO_ZELLIJ=1 jai pi -c'
 abbr -a pinzr 'PI_NO_ZELLIJ=1 jai pi -r'
 abbr -a picr 'PI_NO_ZELLIJ=1 jai pi --tools -edit,-write "/review"'
 abbr -a picrt 'PI_NO_ZELLIJ=1 jai pi --tools -edit,-write "/tuicr-review"'
+abbr -a pit pi-chat
 # Non-interactive variants of the abbreviations above for scripts, for example `fish -c xpicr`.
 alias xpicr 'jai pi --tools -edit,-write,+set_exit_code "/review" --print'
 alias xpicrt 'jai pi --tools -edit,-write,+set_exit_code "/tuicr-review" --print'
