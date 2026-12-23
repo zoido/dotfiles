@@ -525,6 +525,15 @@ keybinds preset="unlock-first" {
             };
         }
     }
+    shared_among "normal" "locked" {
+        // Scroll the focused pane without entering Scroll mode (scroll_mode_sync is false).
+        bind "Alt Shift u" { HalfPageScrollDown; }
+        bind "Alt Shift i" { HalfPageScrollUp; }
+        bind "Alt Shift j" { ScrollDown; }
+        bind "Alt Shift k" { ScrollUp; }
+        bind "Alt Shift y" { ScrollToTop; }
+        bind "Alt Shift o" { ScrollToBottom; }
+    }
     normal {
         bind "Alt u" {
             DumpScreen "/tmp/zellij-screen-dump";
