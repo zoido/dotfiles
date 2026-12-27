@@ -12,10 +12,10 @@ window-rule {
 }
 
 // Open Obsidian windows other than the main window, for example pop-out notes, 892 px wide.
-// The main window title ends with "Obsidian <version>", so the exclude keeps it at the default width.
+// The main window title ends with "[MAIN]", so the exclude keeps it at the default width.
 window-rule {
     match app-id=r#"^md\.obsidian\.Obsidian$"#
-    exclude title=r#"Obsidian v?[0-9.]+$"#
+    exclude title=r#"\[MAIN\]$"#
     default-column-width { fixed 892; }
 }
 
