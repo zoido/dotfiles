@@ -97,6 +97,11 @@ gestures {
     }
 }
 
+cursor {
+    hide-when-typing
+    hide-after-inactive-ms 2500
+}
+
 include "layout.kdl"
 include "workspaces.kdl"
 include "rules.kdl"
