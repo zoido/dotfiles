@@ -69,3 +69,6 @@ abbr -a prnv please-release-new-version
 
 # Televisionm
 abbr -a mmk 'tv make-targets --inline'
+
+# Satty
+abbr -a sat 'satty --from-clipboard'

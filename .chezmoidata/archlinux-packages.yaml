@@ -115,6 +115,7 @@ packages:
   - ripgrep # Fast 'grep' alternative.
   - rofi-emoji # Provides the emoji list used by fsel-emoji.
   - sabiql # Interactive wrapper around psql.
+  - satty # Screenshot annotation tool.
   - scooter # Interactive search and replace.
   - shellcheck # Shell script linter.
   - skaffold

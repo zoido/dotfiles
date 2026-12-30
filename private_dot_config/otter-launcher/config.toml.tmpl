@@ -96,6 +96,12 @@ description = "calculator"
 prefix = "qlc"
 cmd = '$HOME/.sh/niri-resize-centered 980 680; qalc -i "{}"'
 with_argument = true
+
+[[modules]]
+description = "annotate clipboard image"
+prefix = "sat"
+cmd = "satty --from-clipboard"
+unbind_proc = true
 {{- if .laptop }}
 
 [[modules]]

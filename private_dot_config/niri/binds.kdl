@@ -255,7 +255,10 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+
     Mod+Shift+S { screenshot; }
+    Mod+Shift+A { screenshot-screen; }
+    Mod+Shift+W { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -289,11 +292,9 @@ binds {
     Mod+B { spawn "waterfox" "--browser"; }
     Mod+Space cooldown-ms=1000 repeat=false hotkey-overlay-title="Launcher: otter-launcher" { spawn "kitty" "--class=dev.zoid.launcher.otter" "-o" "remember_window_size=no" "-o" "initial_window_width=80c" "-o" "initial_window_height=12c" "-e" "otter-launcher"; }
 
-    Mod+BackSpace repeat=false hotkey-overlay-title="Toggle Dictation: Handy" { spawn "handy" "--toggle-transcription"; }
     // Push-to-talk for Handy. It needs niri newer than 26.04, which adds press and release binds.
     // Handy has only a toggle, so both actions toggle. If Handy misses one, press the key once to fix it.
-    // To use it, remove the "/-" below and remove the Mod+BackSpace bind above.
-    /-Mod+BackSpace hotkey-overlay-title="Push to Talk: Handy" {
+    Mod+BackSpace hotkey-overlay-title="Push to Talk: Handy" {
         press { spawn "handy" "--toggle-transcription"; }
         release { spawn "handy" "--toggle-transcription"; }
     }
