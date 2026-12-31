@@ -29,7 +29,6 @@ S-down = "select_line_below"
 [keys.normal.space.space]
 # Custom shortcuts.
 
-w = ":w"
 f = ":format"
 R = [":reload-all", ":config-reload", ":lsp-restart"]
 
@@ -82,12 +81,4 @@ b = ":echo %sh{git blame -L %{cursor_line},+1 %{buffer_name}}"
 d = ":sh ~/.sh/term-run -- git diff -- %{buffer_name}"
 h = ":sh ~/.sh/term-run -- fish -c '~/.sh/git-hunk-at-line %{buffer_name} %{cursor_line} | delta tui'"
 K = ":reset-diff-change"
-
-
-[keys.normal.space.q]
-# Close.
-
-q = ":quit-all"
-Q = ":quit-all!"
-x = ":write-quit"
 
