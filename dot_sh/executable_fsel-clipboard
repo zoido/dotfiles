@@ -15,4 +15,4 @@ fi
 
 fsel --cclip || exit 0
 
-setsid -f sh -c 'sleep 0.2; exec wtype -M shift -k Insert -m shift' </dev/null >/dev/null 2>&1
+setsid -f sh -c 'sleep 0.2; exec "$1"' _ "$HOME/.sh/wtype-paste" </dev/null >/dev/null 2>&1

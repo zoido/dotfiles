@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Pastes into the focused niri window using the shortcut that works for that app.
+
+set -euo pipefail
+
+app_id=$(niri msg -j focused-window | jq -r '.app_id // empty')
+
+case "$app_id" in
+    dev.zellij.Zellij | kitty | Alacritty | foot | footclient | com.mitchellh.ghostty | org.wezfurlong.wezterm)
+        exec wtype -M shift -k Insert -m shift
+        ;;
+    *)
+        exec wtype -M ctrl -k v -m ctrl
+        ;;
+esac
